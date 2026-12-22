@@ -6,7 +6,7 @@
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="พรายจันทร์"><meta name="theme-color" content="#05070f">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
 <title>พรายจันทร์</title>
-<meta name="claude:search" content="Phrai Chan is an original side-scrolling ninja action game in Thai. The player is a silk-moth ninja who leaps between treetops, glides, slashes and throws silk needles to relight great lanterns, climbs for keys, collects upgrades that add silk shadows, and fights five bosses over twenty stages. Painterly moonlit forest, red dusk marsh and aurora scenes. Keyboard, gamepad or touch.">
+<meta name="claude:search" content="Phrai Chan is an original side-scrolling ninja action game in Thai. The player is a silk-moth ninja who leaps between treetops, glides, slashes and throws silk needles to relight great lanterns, hunts foes for a hidden key, collects upgrades that add silk shadows, and fights five bosses over twenty stages. Painterly moonlit forest, red dusk marsh and aurora scenes. Keyboard, gamepad or touch.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Charm:wght@400;700&family=Mitr:wght@300;400;500&display=swap">
 <style>
 *{box-sizing:border-box}
@@ -117,14 +117,14 @@ const ST=[
  text:'ราชินีเค้ากลืนจันทร์ไว้ทั้งดวง ปัดขนนกของนางกลับไปด้วยดาบ แล้วทวงแสงคืนมา'}];
 let GY=1600,LH=GY+110; // ground line and level height, set by build()
 /* Five chapters replay the four settings with new colours, layouts and foes.
-   Stage number n = chapter*4 + mission: 0 lanterns, 1 key, 2 hunt, 3 boss. */
+   Stage number n = chapter*4 + mission: 0 lanterns, 1 key dropped by a foe, 2 hunt with a swift seventh foe, 3 boss. */
 const CH=[
 {hue:0,sat:1,lum:1},
 {hue:-48,sat:.95,lum:1,foe:'fire',warn:'ระวังคางคกเตา พ่นไฟได้ใกล้ๆ แต่เจ็บมาก'},
 {hue:62,sat:.78,lum:1,foe:'guard',warn:'ระวังขุนด้วงดาบ มันฟันเข็มไหมทิ้งหมด ต้องเข้าไปฟันระยะประชิด'},
 {hue:128,sat:.62,lum:.97,foe:'bomb',warn:'ระวังกระรอกลูกสน อย่าอยู่ใกล้ลูกสนที่กะพริบ มันจะระเบิด'},
 {hue:-95,sat:.8,lum:.9,foe:'fan',warn:'ระวังค้างคาวพัดคู่ ยิงสามแฉกและปัดเข็มไหมได้'}];
-const MIS=['จุดโคมใหญ่บนยอดไม้ให้ครบ 3 ดวง แล้วประตูจันทร์ทางขวาสุดจะเปิด','ปีนขึ้นไปเก็บกุญแจบนยอดไม้สูงสุด แล้วกลับลงมาเปิดประตูที่จุดเริ่มต้น','กำจัดศัตรู 7 ตัว แล้วประตูจันทร์ทางขวาสุดจะเปิด',''];
+const MIS=['จุดโคมใหญ่บนยอดไม้ให้ครบ 3 ดวง แล้วประตูจันทร์ทางขวาสุดจะเปิด','ศัตรูตัวหนึ่งซ่อนกุญแจไว้ กำจัดพวกมันจนกว่ากุญแจจะหล่น แล้วเก็บกลับไปเปิดประตูที่จุดเริ่มต้น','กำจัดศัตรู 7 ตัว แล้วประตูจันทร์ทางขวาสุดจะเปิด ระวังตัวที่เจ็ด มันไวกว่าตัวอื่นมาก',''];
 const BOSS=[
 {n:'ราชินีเค้า',hp:220,t:'ราชินีเค้ากลืนจันทร์เสี้ยวแรกไว้ ปัดขนนกของนางกลับไปด้วยดาบ',w:'ราชินีเค้าสิ้นฤทธิ์ จันทร์กลับมาหนึ่งเสี้ยว'},
 {n:'พญาตะขาบโคม',hp:360,t:'โคมที่หายไปจากหมู่บ้านไปอยู่บนหลังพญาตะขาบทั้งหมด ฟันได้ทุกปล้อง แต่ระวังตอนมันพุ่ง',w:'โคมทุกดวงหลุดเป็นอิสระ จันทร์กลับมาสองเสี้ยว'},
@@ -217,7 +217,7 @@ function build(si){const P=stage(si);GY=P.m===1?2600:1600;LH=GY+110;const r=rng(
    side*=-1;y-=195+r()*50}}
  const lans=P.lan.map((t,i)=>{const b=plats.filter(p=>p.tree===t).pop();b.w+=30;return{x:b.x+b.w*(b.x+b.w/2>b.tx?.68:.32),y:b.y,lit:0,a:0}});
  if(!P.boss)for(let i=0;i<P.n-1;i++)if(i%3===1){const a=trees[i].X+110,b=trees[i+1].X-110;if(b-a>110)plats.push({x:a-40,w:b-a+80,y:GY-560-(i%2)*230,bridge:1,tree:-1});if(P.m===1)plats.push({x:a-40,w:b-a+80,y:GY-1290-(i%2)*230,bridge:1,tree:-1})}
- const top=t=>plats.filter(q=>q.tree===t).pop(),mid=plats.filter(q=>q.tree===(P.boss?1:P.n>>1))[P.boss?1:2],key=P.m===1?(b=>({x:b.x+b.w/2,y:b.y,got:0}))(top(P.n-2)):null,up={x:mid.x+mid.w/2,y:mid.y-135,got:0};
+ const mid=plats.filter(q=>q.tree===(P.boss?1:P.n>>1))[P.boss?1:2],key=P.m===1?{x:0,y:0,vy:0,on:0,got:0}:null,up={x:mid.x+mid.w/2,y:mid.y-135,got:0};
  const CW=800,ch=[];const decor=rng(P.seed+100),grass=[];
  for(let i=0;i<WL/CW;i++){const[c,x]=mk(CW,LH,CS);x.translate(-i*CW,0);const near=(X,m=520)=>X>i*CW-m&&X<(i+1)*CW+m;
   trees.forEach((t,j)=>{const q=rng(P.seed+j*17);if(!near(t.X))return;
@@ -318,7 +318,7 @@ const targets=()=>G.boss&&G.boss.st!=='die'?[...G.foes,G.boss]:G.foes;
 const FT={root:{hp:3,h:74,r:30,pt:100},kite:{hp:1,h:40,r:28,pt:120},mantis:{hp:2,h:70,r:28,pt:180},jar:{hp:4,h:70,r:32,pt:220},fire:{hp:5,h:64,r:34,pt:300},guard:{hp:6,h:86,r:30,pt:360},bomb:{hp:4,h:66,r:28,pt:340},fan:{hp:6,h:84,r:30,pt:420}};
 const cuts=e=>e.t==='guard'||e.t==='fan';
 function spawnFoe(t,x,y){const F=FT[t];const e={t,x,y,vx:0,vy:0,f:x>p.x?-1:1,hp:Math.round(F.hp*(1+L.P.c*.3)),br:0,sl:0,pr:0,h:F.h,r:F.r,cd:rnd(.6,1.6),tm:rnd(9),hurt:0,tel:0,on:0,a:0};G.foes.push(e);return e}
-function spawner(dt){const P=L.P;if(P.boss||G.dead||G.win)return;G.spawn-=dt;const lit=L.lans.filter(l=>l.lit).length+(P.c+1>>1);if(G.spawn>0||G.foes.length>=Math.min(7,P.cap+lit))return;G.spawn=rnd(1.1,2.4)-lit*.2;
+function spawner(dt){const P=L.P;if(P.boss||G.dead||G.win)return;G.spawn-=dt;if(P.m===2&&L.kills===6){if(G.spawn<=0&&!G.foes.length){const o=['mantis','kite',...P.c>0?['fire']:[],...P.c>1?['guard','guard']:[]],t=o[Math.random()*o.length|0],s=p.x>L.WL-700?-1:p.x<700?1:p.f,e=spawnFoe(t,clamp(p.x+s*620,40,L.WL-40),t==='kite'?p.y-160:GY);e.fast=2.3;e.hp=Math.ceil(e.hp*1.5)+2;e.tr=[];if(t!=='kite'){const b=L.plats.filter(b=>e.x>b.x&&e.x<b.x+b.w).sort((a,b)=>Math.abs(a.y-p.y)-Math.abs(b.y-p.y))[0];if(b&&Math.abs(b.y-p.y)<Math.abs(GY-p.y))e.y=b.y}ring(e.x,e.y-40,200,'#ff4a5c',.6)}return}const lit=L.lans.filter(l=>l.lit).length+(P.c+1>>1);if(G.spawn>0||G.foes.length>=Math.min(7,P.cap+lit+(P.m===1?1:0)))return;G.spawn=rnd(1.1,2.4)-lit*.2;
  const t=P.mix[Math.random()*P.mix.length|0],s=Math.random()<.68?p.f:-p.f,x=clamp(cam.x+W/2+s*(W/2+90),30,L.WL-30);if(Math.abs(x-p.x)<380)return;
  if(t==='kite'||t==='jar')spawnFoe(t,x,clamp(p.y-rnd(60,330),120,GY-120));
  else{const c=L.plats.filter(b=>x>b.x-60&&x<b.x+b.w+60&&Math.abs(b.y-p.y)<420);if(c.length&&Math.random()<.75){const b=c[Math.random()*c.length|0];spawnFoe(t,clamp(x,b.x+20,b.x+b.w-20),b.y)}else if(p.y>GY-700)spawnFoe(t,x,GY)}}
@@ -352,7 +352,7 @@ function explode(x,y){shake(16);sfx('boom');ring(x,y,150,'#ffb347',.45);boom(x,y
 function hazards(dt){for(const h of G.hz){h.t+=dt;if(h.k==='bomb'){if(!h.on){h.vy+=1300*dt;h.x+=h.vx*dt;h.on=land(h,dt,h.y+h.vy*dt)}if(h.t>h.f){h.dead=1;explode(h.x,h.y-14)}}
   else{if(h.t>.85&&!h.hit){h.hit=1;shake(7);sfx('hit')}if(h.t>.85&&h.t<1.2&&Math.abs(p.x-h.x)<40)hurt(h.x);if(h.t>1.35)h.dead=1}}G.hz=G.hz.filter(h=>!h.dead)}
 function damage(e,n,dir){if(e===G.boss){if(e.st==='in'||e.st==='die')return;e.hp-=n;if(e.hurt<-.16)e.hurt=.055;boom(e.x+rnd(-40,40),e.y-40+rnd(-40,40),'#ffe2b0',5);sfx('hit');if(e.hp<=0)bossDie();return}
- e.hp-=n;e.hurt=.16;e.vx+=dir*230;e.tel=0;sfx('hit');G.stop=.045;boom(e.x,e.y-e.h/2,'#ffffff',5,260);if(e.hp<=0&&!e.gone){e.gone=1;G.combo++;G.ct=2.6;G.score+=FT[e.t].pt*Math.min(8,G.combo);G.stop=.07;shake(7);sfx('kill');L.kills++;if(L.P.m===2&&L.kills===7){say('ครบเจ็ดตัวแล้ว! ประตูจันทร์เปิดอยู่ทางขวา',3);sfx('bell');G.flash=.35}
+ e.hp-=n;e.hurt=.16;e.vx+=dir*230;e.tel=0;sfx('hit');G.stop=.045;boom(e.x,e.y-e.h/2,'#ffffff',5,260);if(e.hp<=0&&!e.gone){e.gone=1;G.combo++;G.ct=2.6;G.score+=FT[e.t].pt*Math.min(8,G.combo);G.stop=.07;shake(7);sfx('kill');L.kills++;if(L.key&&!L.key.on&&Math.random()<(L.kills-4)*.2){Object.assign(L.key,{on:1,x:clamp(e.x,60,L.WL-60),y:e.y,vy:-520});sfx('bell');ring(e.x,e.y-45,300,'#ffe08a',.8);say('กุญแจหล่นแล้ว! รีบเก็บเลย',2.6)}if(L.P.m===2&&L.kills===6){for(const o of G.foes)if(o!==e&&!o.gone){o.gone=1;boom(o.x,o.y-o.h/2,L.P.foe,10)}G.es=[];G.hz=[];G.spawn=1.4;say('ตัวที่เจ็ดมาแล้ว มันไวมาก!',2.6);sfx('owl')}if(L.P.m===2&&L.kills===7){say('ครบเจ็ดตัวแล้ว! ประตูจันทร์เปิดอยู่ทางขวา',3);sfx('bell');G.flash=.35}
   boom(e.x,e.y-e.h/2,L.P.foe,14);ring(e.x,e.y-e.h/2,90,L.P.foe,.35);for(let i=0;i<9;i++)part(e.x,e.y-e.h/2,rnd(-120,120),rnd(-220,-40),rnd(1,1.8),rnd(5,9),L.P.fly,{moth:1,g:-40,p:rnd(9)});
   for(let i=0;i<3;i++)G.it.push({k:'fly',x:e.x,y:e.y-e.h/2,vx:rnd(-160,160),vy:rnd(-260,-60),l:9});const r=Math.random();if(r<.1||(r<.2&&p.hp<3))G.it.push({k:'hp',x:e.x,y:e.y-e.h/2,vx:0,vy:-160,l:11});}}
 function hurt(x,n=1){if(p.inv>0||p.dash>0||G.dead||G.win)return;p.hp-=n;p.inv=1.4;p.vx=Math.sign(p.x-x||1)*420;p.vy=-430;G.stop=.09;G.flash=.35;G.combo=0;shake(14);sfx('hurt');boom(p.x,p.y-45,'#ffb0a0',14);if(p.hp<=0){G.dead=1.9;p.vy=-620;say('แสงของไหมดับลง… เริ่มภารกิจนี้ใหม่',2)}}
@@ -444,20 +444,21 @@ function heroStep(dt){const mv=G.dead||G.win?0:(K.r?1:0)-(K.l?1:0);for(const k o
  if(K.t&&p.tc<=0&&!G.dead&&!G.win){p.tc=.22;p.ta=.14;needles(p.x,p.y,p.f,G.lv>=1?[-.18,0,.18]:[0]);if(G.lv>=4)for(const s of p.sh)needles(s.x,s.y,p.f,[0]);sfx('throw')}
  shadows(dt);
  p.ta=(p.ta||0)-dt;
- if(hitK.b&&p.en>=1){p.en=0;p.inv=1.6;G.slow=.7;G.flash=.6;shake(20);sfx('burst');ring(p.x,p.y-45,760,'#d8fff4',.9);for(let i=0;i<46;i++){const a=i/46*TAU;part(p.x,p.y-45,Math.cos(a)*rnd(300,800),Math.sin(a)*rnd(300,800),rnd(.8,1.5),rnd(8,15),'#d8fff4',{moth:1,k:.96,p:rnd(9)})}G.es=[];G.hz=G.hz.filter(h=>h.k!=='bomb');for(const e of targets())if(Math.hypot(e.x-p.x,e.y-p.y)<900)damage(e,e===G.boss?30:99,Math.sign(e.x-p.x))}
+ if(hitK.b&&p.en>=1){p.en=0;p.inv=1.6;G.slow=.7;G.flash=.6;shake(20);sfx('burst');ring(p.x,p.y-45,760,'#d8fff4',.9);for(let i=0;i<46;i++){const a=i/46*TAU;part(p.x,p.y-45,Math.cos(a)*rnd(300,800),Math.sin(a)*rnd(300,800),rnd(.8,1.5),rnd(8,15),'#d8fff4',{moth:1,k:.96,p:rnd(9)})}G.es=[];G.hz=G.hz.filter(h=>h.k!=='bomb');for(const e of targets())if(Math.hypot(e.x-p.x,e.y-p.y)<900)damage(e,e===G.boss?30:e.fast?6:99,Math.sign(e.x-p.x))}
  for(const k in hitK)hitK[k]=0;
  // silk wings: verlet chains
  const n=dt*60;p.cl.forEach((c,k)=>{const s=c[0];s.x=p.x-p.f*(7+k*2);s.y=p.y-60+k*6;for(let i=1;i<c.length;i++){const q=c[i],vx=(q.x-q.px)*.9,vy=(q.y-q.py)*.9;q.px=q.x;q.py=q.y;q.x+=vx*n+(-p.f*.55+Math.sin(G.t*4+i*.7+k*2)*.32)*n;q.y+=vy*n+(.34-k*.12+Math.cos(G.t*3+i*.6+k)*.22)*n}
   for(let j=0;j<3;j++)for(let i=1;i<c.length;i++){const a=c[i-1],b=c[i],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,q=(d-8.5)/d;if(i===1){b.x-=dx*q;b.y-=dy*q}else{a.x+=dx*q*.4;a.y+=dy*q*.4;b.x-=dx*q*.6;b.y-=dy*q*.6}if(b.y>GY-2)b.y=GY-2}})}
 
 const done=()=>[L.lans.every(l=>l.lit),!!L.key?.got,L.kills>=7,false][L.P.m];
-function goals(dt){if(G.dead)return;const u=L.up,k=L.key;
+function goals(step1){if(G.dead)return;const u=L.up,k=L.key;
  if(!u.got&&Math.hypot(p.x-u.x,p.y-45-u.y)<62){u.got=1;const m=G.lv>=5;G.lv=Math.min(5,G.lv+1);p.hp=Math.min(6,p.hp+2);G.score+=500;G.flash=.5;G.slow=.4;sfx('up');ring(u.x,u.y,420,'#9ff3e4',1);for(let i=0;i<30;i++){const a=i/30*TAU;part(u.x,u.y,Math.cos(a)*rnd(160,420),Math.sin(a)*rnd(160,420),rnd(.8,1.6),rnd(7,13),'#9ff3e4',{moth:1,k:.95,p:rnd(9)})}say(m?'Lv 5 สูงสุดแล้ว พลังชีวิต +2':`Lv ${G.lv} · ${LV[G.lv]}`,3)}
- if(k&&!k.got&&Math.hypot(p.x-k.x,p.y-45-(k.y-75))<70){k.got=1;G.score+=1500;G.flash=.4;sfx('bell');ring(k.x,k.y-75,460,'#ffe08a',1);say('ได้กุญแจแล้ว! กลับลงไปที่ประตูจุดเริ่มต้น',3.4)}}
+ if(k&&k.on&&!k.got){k.vy+=1500*step1;land(k,step1,k.y+k.vy*step1)}
+ if(k&&k.on&&!k.got&&Math.hypot(p.x-k.x,p.y-k.y)<70){k.got=1;G.score+=1500;G.flash=.4;sfx('bell');ring(k.x,k.y-45,460,'#ffe08a',1);say('ได้กุญแจแล้ว! กลับไปที่ประตูจุดเริ่มต้น',3.4)}}
 function step(dt){G.t+=dt;G.nt-=dt;G.shake=Math.max(0,G.shake-dt*40);G.flash=Math.max(0,G.flash-dt*1.6);
  if(G.mode==='play'){if(G.stop>0){G.stop-=dt;return}if(G.slow>0){G.slow-=dt;dt*=.4}
   heroStep(dt);spawner(dt);G.ct-=dt;if(G.ct<0)G.combo=0;
-  for(const e of G.foes)foeStep(e,dt);if(G.boss)bossStep(G.boss,dt);G.foes=G.foes.filter(e=>!e.gone);
+  for(const e of G.foes){if(e.fast){e.tr.push([e.x,e.y-e.h/2]);if(e.tr.length>14)e.tr.shift()}foeStep(e,dt*(e.fast||1))}if(G.boss)bossStep(G.boss,dt);G.foes=G.foes.filter(e=>!e.gone);
   for(const s of G.sh){s.l-=dt;s.x+=s.vx*dt;s.y+=s.vy*dt;for(const e of G.foes)if(!s.dead){const d=Math.hypot(e.x-s.x,e.y-e.h/2-s.y);if(cuts(e)&&d<e.r+46){s.dead=1;e.pr=.2;e.f=Math.sign(s.x-e.x)||1;boom(s.x,s.y,'#ffffff',5,240);sfx('parry')}else if(d<e.r+(s.big?22:10)){s.dead=1;damage(e,s.d,Math.sign(s.vx))}}const b=G.boss;if(!s.dead&&b&&b.st!=='die'&&touch(b,s.x,s.y,s.big?20:8)){s.dead=1;damage(b,s.d,1)}}G.sh=G.sh.filter(s=>s.l>0&&!s.dead);
   for(const s of G.es){s.l-=dt;s.t+=dt;s.vy+=(s.g||0)*dt;s.x+=s.vx*dt;s.y+=s.vy*dt;if(s.y>GY){s.dead=1;boom(s.x,GY-4,L.P.foe,5,160)}if(!s.dead&&Math.hypot(s.x-p.x,s.y-p.y+42)<s.r+17&&p.dash<=0){if(p.inv<=0)s.dead=1;hurt(s.x)}}G.es=G.es.filter(s=>s.l>0&&!s.dead);hazards(dt);goals(dt);
   for(const i of G.it){i.l-=dt;i.vx*=.97;i.vy=ease(i.vy,Math.sin(G.t*3+i.x)*20,2,dt);const dx=p.x-i.x,dy=p.y-45-i.y,d=Math.hypot(dx,dy);if(d<230&&i.l<8.7){i.x+=dx/d*620*dt;i.y+=dy/d*620*dt}i.x+=i.vx*dt;i.y=Math.min(i.y+i.vy*dt,GY-14);if(d<34){i.l=0;sfx('get');if(i.k==='fly'){p.en=Math.min(1,p.en+.045);G.score+=10}else p.hp=Math.min(6,p.hp+1)}}G.it=G.it.filter(i=>i.l>0);
@@ -537,7 +538,7 @@ function drawElite(e,c,D,M,T,N,hot){const t=e.tm;
  else{const f=Math.sin(t*4)*4,o=e.tel>0?1:0;for(const s of[-1,1]){g.fillStyle=s<0?D:M;g.beginPath();g.moveTo(0,-62);g.quadraticCurveTo(s*30,-78-f,s*42,-52-f);g.quadraticCurveTo(s*34,-46,s*36,-20);g.quadraticCurveTo(s*24,-28,s*20,-6);g.quadraticCurveTo(s*10,-18,0,-14);g.fill()}line(D,7,-5,-18,-6,-2);line(D,7,6,-18,8,-2);ell(D,1,-38,13,22);ell(T,4,-38,8,16);
   ell(D,4,-70,15,14);for(const s of[-1,1]){g.fillStyle=D;g.beginPath();g.moveTo(4+s*4,-78);g.lineTo(4+s*17,-103);g.lineTo(4+s*16,-72);g.fill();g.fillStyle=c;g.beginPath();g.moveTo(4+s*8,-80);g.lineTo(4+s*15,-96);g.lineTo(4+s*14,-76);g.fill()}ell(N,8,-67,10,8);ell(c,4,-70,3,4);ell(c,13,-70,3,4);line('#fff',2,6,-62,7,-58);line('#fff',2,11,-62,10,-58);
   for(const s of[0,1]){const a=(e.pr>0?-1.2+e.pr*9:o?-1.6:-.35)+s*.9,X=6+Math.cos(a)*24,Y=-44+Math.sin(a)*22;line(D,6,4,-48,X,Y);g.save();g.translate(X,Y);g.rotate(a);for(let i=-3;i<4;i++){g.save();g.rotate(i*.2);g.fillStyle=i%2?c:N;g.beginPath();g.moveTo(0,0);g.lineTo(33,-4);g.lineTo(33,4);g.fill();g.restore()}ell('#e3a83e',0,0,4);g.restore()}}}
-function drawFoe(e){const c=L.P.foe,x=e.x,y=e.y,t=e.tm,hot=e.hurt>0;light(x,y-e.h/2,86,c,.26+(e.tel>0?.4:0));g.save();g.translate(x,y);g.scale(e.f,1);g.lineCap=g.lineJoin='round';
+function drawFoe(e){if(e.fast)e.tr.forEach((q,i)=>light(q[0],q[1],30+i*3,'#ff3c50',.08+i*.03));const c=L.P.foe,x=e.x,y=e.y,t=e.tm,hot=e.hurt>0;light(x,y-e.h/2,86,c,.26+(e.tel>0?.4:0));g.save();g.translate(x,y);g.scale(e.f,1);g.lineCap=g.lineJoin='round';
  const D=hot?'#ffffff':'#1b1226',M=hot?'#ffffff':'#4a2f45',T=hot?'#ffffff':'#8d6a62',N=hot?'#ffffff':'#f0dcb8';
  if(e.t==='root'){const w=Math.sin(t*6)*8*(e.tel>0?0:1);line(D,10,-6,-30,-11+w,-14,-8+w,-2);line(D,10,6,-30,11-w,-14,10-w,-2);for(const s of[-1,1])for(let i=0;i<3;i++)line(D,3,s*9+(s<0?w:-w),-3,s*9+(s<0?w:-w)+(i-1)*7,1);
   g.fillStyle=M;g.beginPath();g.moveTo(-20,-54);g.quadraticCurveTo(-24,-22,-8,-24);g.quadraticCurveTo(10,-18,19,-32);g.quadraticCurveTo(25,-62,4,-66);g.quadraticCurveTo(-16,-68,-20,-54);g.fill();for(let i=0;i<5;i++)line(D,2,-14+i*7,-60,-17+i*8,-46,-10+i*6,-28);
@@ -622,7 +623,7 @@ function render(){const P=L.P,cy0=LH-H,rise=cy0-cam.y,sx=(Math.random()-.5)*G.sh
  L.ch.forEach((c,i)=>{const x=i*L.CW;if(x<cx+W+2&&x+L.CW>cx-2){const y=Math.max(0,Math.floor(cy)-2),h=Math.min(LH-y,H+4);g.drawImage(c,0,y*CS,c.width,h*CS,x,y,L.CW+.6,h)}});
  for(const h of L.hang)if(vis(h.x)){const a=Math.sin(G.t*1.3+h.p)*.12;g.strokeStyle=P.leaf[1];g.lineWidth=2;const X=h.x+Math.sin(a)*h.l,Y=h.y+h.l;g.beginPath();g.moveTo(h.x,h.y);g.quadraticCurveTo(h.x,h.y+h.l*.6,X,Y);g.stroke();for(let i=1;i<5;i++)ell(P.leaf[2],lerp(h.x,X,i/5)+(i%2?4:-4),lerp(h.y,Y,i/5),5,2.6,i%2?.6:-.6);ell(P.fly,X,Y+4,4,5);light(X,Y+4,34,P.fly,.6+Math.sin(G.t*2+h.p)*.2)}
  for(const l of L.lans)if(vis(l.x,450))drawLantern(l);
- if(G.mode!=='title'&&!L.up.got)drawUpgrade(L.up);if(L.key&&!L.key.got){const y=L.key.y-75+Math.sin(G.t*2)*8;light(L.key.x,y,150,'#ffe08a',.45);drawKey(L.key.x,y,1.5)}
+ if(G.mode!=='title'&&!L.up.got)drawUpgrade(L.up);if(L.key?.on&&!L.key.got){const y=L.key.y-48+Math.sin(G.t*2)*8;light(L.key.x,y,150,'#ffe08a',.45);drawKey(L.key.x,y,1.5)}
  for(const h of G.hz)drawHazard(h);
  for(const e of G.foes)if(vis(e.x))drawFoe(e);if(G.boss)drawBoss(G.boss);
  if(G.mode!=='title')for(let k=p.sh.length-1;k>=0;k--)drawShadow(p.sh[k],k);
@@ -659,7 +660,7 @@ function hud(){const W=1280/Z,H=720/Z;bOf('b').classList.toggle('full',p.en>=1);
  if(G.combo>1)txt(`${G.combo} ต่อเนื่อง`,RX,108,24+Math.min(12,G.combo*2),'#ffd37a','right','500 ');
  L.lans.forEach((l,i)=>{const x=W/2+(i-(L.lans.length-1)/2)*44;if(l.lit)light(x,38,34,'#ffe08a',.9);g.fillStyle=l.lit?'#ffe9a8':'#1a1a38cc';g.strokeStyle='#fff3cfaa';g.lineWidth=1.8;g.beginPath();g.ellipse(x,38,11,14,0,0,TAU);g.fill();g.stroke();g.fillStyle='#2a1a2c';g.fillRect(x-6,22,12,4);g.fillRect(x-6,50,12,4)});
  const pt=(t,col,z)=>{const tx=(t.x-cam.x)/Z,ty=(t.y-90-cam.y)/Z;if(tx<30||tx>W-30||ty<30||ty>H-20){const a=Math.atan2(ty-H/2,tx-W/2),k=Math.min((W/2-62)/Math.abs(Math.cos(a)||.001),(H/2-(a<0?138:100))/Math.abs(Math.sin(a)||.001)),X=W/2+Math.cos(a)*k,Y=H/2+Math.sin(a)*k;light(X,Y,46,'#ffe08a',.6);g.save();g.translate(X,Y);g.rotate(a);g.scale(z,z);g.fillStyle=col;g.strokeStyle='#080a1c';g.lineWidth=3;g.beginPath();g.moveTo(19,0);g.lineTo(-10,-13);g.lineTo(-4,0);g.lineTo(-10,13);g.closePath();g.stroke();g.fill();g.restore()}};
- const goal=m===0?L.lans.filter(l=>!l.lit).sort((a,b)=>Math.abs(a.x-p.x)-Math.abs(b.x-p.x))[0]||L.gate:m===1&&!L.key.got?L.key:done()?L.gate:null;if(!L.up.got)pt(L.up,'#7ffbe6',.75);if(goal)pt(goal,'#fff3cf',1);
+ const goal=m===0?L.lans.filter(l=>!l.lit).sort((a,b)=>Math.abs(a.x-p.x)-Math.abs(b.x-p.x))[0]||L.gate:m===1&&!L.key.got?(L.key.on?L.key:null):done()?L.gate:m===2&&G.foes[0]?.fast?G.foes[0]:null;if(!L.up.got)pt(L.up,'#7ffbe6',.75);if(goal)pt(goal,goal.fast?'#ff6a6a':'#fff3cf',1);
  if(G.boss){const b=G.boss;const w=mob?(Z>1.5?190:250):600,y=mob?46:648;txt(BOSS[b.c].n,W/2,y,26,'#ffe0c0','center','700 ','Charm');g.fillStyle='#080a1cb0';g.beginPath();g.roundRect(W/2-w/2,y+14,w,16,8);g.fill();g.fillStyle='#ff7a5c';g.beginPath();g.roundRect(W/2-w/2+3,y+17,Math.max(6,(w-6)*Math.max(0,b.hp)/b.max),10,5);g.fill()}
  if(G.nt>0){g.globalAlpha=clamp(G.nt*2,0,1);txt(G.note,W/2,mob?150:178,mob?Math.min(34,W/21):34,'#fff3cf','center','700 ','Charm');g.globalAlpha=1}g.restore()}
 
