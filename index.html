@@ -48,12 +48,22 @@ button:hover{background:#9ff3e4;color:#10122a}button:focus-visible{outline:3px s
 .mob #title{padding:calc(2vh + env(safe-area-inset-top)) calc(5vw + env(safe-area-inset-right)) 12px calc(5vw + env(safe-area-inset-left))}
 .mob #title p{max-width:min(27em,56vw)}
 @media(orientation:portrait){
+.mob #dStage{grid-template-columns:repeat(2,minmax(0,1fr))}
 .mob canvas{object-position:50% calc(56px + env(safe-area-inset-top))}
 .mob #title{background:linear-gradient(#070b1e00,#070b1e00 calc(56vw + 40px),#070b1e calc(56vw + 90px));padding-top:calc(56vw + 60px + env(safe-area-inset-top))}
 .mob #title p{max-width:none}.mob .turn{display:block;color:#9ff3e4}
 .mob #touch button{--s:clamp(58px,17vw,96px)}.mob #touch #pz{--s:46px}
 .mob #stick{width:clamp(120px,36vw,190px);bottom:calc(11vh + env(safe-area-inset-bottom))}
 .mob #touch button:not(#pz){bottom:calc(var(--y)*var(--s) + 9vh + env(safe-area-inset-bottom))}}
+#lang{position:absolute;display:none;gap:8px;right:calc(1.5cqw + env(safe-area-inset-right));top:calc(10px + env(safe-area-inset-top))}
+#title.on~#lang,#pause.on~#lang{display:flex}
+#lang button{width:48px;height:44px;padding:8px 4px;margin:0;border-radius:8px;background:none}
+#lang svg{display:block;width:40px;height:28px;border-radius:4px;box-shadow:0 0 0 1.5px #0008}
+#lang button[aria-pressed=true] svg{box-shadow:0 0 0 3px #9ff3e4}
+#debug{background:#060818f2;padding:max(16px,3cqh) max(18px,5cqw);overflow-y:auto}
+#debug h2{font-size:clamp(28px,6cqh,48px)}#debug h3{font:500 1em Mitr,sans-serif;color:#9ff3e4;margin:.7em 0 .2em}#debug p{margin:.2em 0}
+#debug button{font-size:15px;min-height:40px;padding:.3em 1em;margin:0}#dStage{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#debug .row{display:flex;flex-wrap:wrap;gap:6px}
+#debug #dStage button{padding:.3em .4em}#debug [aria-pressed=true]{background:#9ff3e4;color:#10122a}#debug #dBack{margin:1em 0}
 #full{position:absolute;right:calc(1.5cqw + env(safe-area-inset-right));bottom:calc(2.5cqh + env(safe-area-inset-bottom));display:none}
 #title.on~#full,#pause.on~#full{display:block}#full[hidden]{display:none!important}
 </style>
@@ -63,24 +73,31 @@ button:hover{background:#9ff3e4;color:#10122a}button:focus-visible{outline:3px s
 <canvas id="c" tabindex="0" aria-label="หน้าจอเกม"></canvas>
 <div id="touch"></div>
 <section id="title" class="pane on">
-<h1>พรายจันทร์</h1>
-<p>อสูรห้าตนแบ่งกันกลืนดวงจันทร์ไปคนละเสี้ยว “ไหม” นินจาผีเสื้อราตรีต้องกระโจนข้ามยอดไม้ ทำภารกิจ 20 ด่าน แล้วทวงแสงคืนมาให้ครบดวง</p>
-<button id="go" disabled>กำลังวาดป่า…</button><button id="cont" class="q" hidden>เล่นต่อ</button>
-<p class="tk">นิ้วซ้ายลากจอยเพื่อวิ่ง ดันขึ้นลงเพื่อเล็ง ดันลงตรงๆ เพื่อหย่อนตัวจากกิ่ง ปุ่มขวาแตะค้างได้ กดพุ่งแล้วฟันเพื่อฟันทะลวง กดโดดค้างเพื่อร่อน</p><p class="turn">หมุนจอเป็นแนวนอนจะเห็นภาพใหญ่กว่า</p>
+<h1 data-i="name">พรายจันทร์</h1>
+<p data-i="intro"></p>
+<button id="go" disabled>…</button><button id="cont" class="q" hidden></button><button id="dbgT" class="q" hidden>Debug</button>
+<p class="tk" data-i="touch"></p><p class="turn" data-i="turn"></p>
 <div class="keys">
-<b>← → / A D</b><span>วิ่ง</span>
-<b>Space / Z</b><span>กระโดด กดซ้ำเพื่อโดดสองชั้น กดค้างเพื่อร่อน</span>
-<b>J / X</b><span>ฟันดาบ ปัดกระสุนกลับได้</span>
-<b>K / C</b><span>ขว้างเข็มไหม กด ↑ ↓ เพื่อเล็ง</span>
-<b>L / Shift</b><span>พุ่งหลบ</span>
-<b>พุ่ง + ฟัน</b><span>ฟันทะลวงเป็นเส้นตรง</span>
-<b>U / V</b><span>พายุจันทร์ เมื่อเกจเต็ม</span>
-<b>↓ / S</b><span>หย่อนตัวลงจากกิ่ง</span>
+<b>← → / A D</b><span data-i="kRun"></span>
+<b>Space / Z</b><span data-i="kJump"></span>
+<b>J / X</b><span data-i="kSlash"></span>
+<b>K / C</b><span data-i="kThrow"></span>
+<b>L / Shift</b><span data-i="kDash"></span>
+<b data-i="kCutK"></b><span data-i="kCut"></span>
+<b>U / V</b><span data-i="kStorm"></span>
+<b>↓ / S</b><span data-i="kDrop"></span>
 </div>
 </section>
 <section id="card" class="pane"><div><h2 id="ct"></h2><p id="cp"></p><button id="cb"></button></div></section>
-<section id="pause" class="pane"><div><h2>พักก่อน</h2><button id="res">เล่นต่อ</button><button id="mute" class="q">ปิดเสียง</button><button id="quit" class="q">กลับหน้าแรก</button></div></section>
-<button id="full" class="q">เต็มจอ</button>
+<section id="pause" class="pane"><div><h2 data-i="paused"></h2><button id="res" data-i="resume"></button><button id="mute" class="q"></button><button id="quit" class="q" data-i="home"></button><button id="dbgP" class="q" hidden>Debug</button></div></section>
+<section id="debug" class="pane"><h2>Debug</h2><p data-i="dbgHelp"></p>
+<h3 data-i="dbgStage"></h3><div id="dStage"></div>
+<h3>Lv</h3><div id="dLv" class="row"></div>
+<h3 data-i="dbgEvent"></h3><div id="dEv" class="row"></div>
+<h3 data-i="dbgTools"></h3><div class="row"><button id="dGod" class="q" aria-pressed="false" data-i="dbgGod"></button><button id="dStorm" class="q" data-i="dbgStorm"></button><button id="dDone" class="q" data-i="dbgDone"></button><button id="dKill" class="q" data-i="dbgKill"></button></div>
+<button id="dBack" data-i="back"></button></section>
+<button id="full" class="q" data-i="full"></button>
+<div id="lang" role="group" aria-label="Language"></div>
 </div>
 <script>
 "use strict";
@@ -102,36 +119,83 @@ const glow=col=>glowC[col]||(glowC[col]=(()=>{const[c,x]=mk(128,128),r=x.createR
  r.addColorStop(0,hexA(col,1));r.addColorStop(.18,hexA(col,.55));r.addColorStop(.45,hexA(col,.16));r.addColorStop(1,hexA(col,0));x.fillStyle=r;x.fillRect(0,0,128,128);return c})());
 const light=(x,y,r,col,a=1)=>{g.globalCompositeOperation='lighter';g.globalAlpha=clamp(a,0,1);g.drawImage(glow(col),x-r,y-r,r*2,r*2);g.globalAlpha=1;g.globalCompositeOperation='source-over'};
 
+/* ---------- languages: Thai, English, German, Dutch ---------- */
+const TX={
+name:['พรายจันทร์','Phrai Chan','Phrai Chan','Phrai Chan'],
+intro:['อสูรห้าตนแบ่งกันกลืนดวงจันทร์ไปคนละเสี้ยว “ไหม” นินจาผีเสื้อราตรีต้องกระโจนข้ามยอดไม้ ทำภารกิจ 20 ด่าน แล้วทวงแสงคืนมาให้ครบดวง','Five beasts have each swallowed a slice of the moon. Leap through the treetops as Mai, the moth ninja, clear 20 missions and win its light back.','Fünf Ungeheuer haben je ein Stück des Mondes verschluckt. Spring als Mai, die Mottenninja, durch die Baumkronen, schaffe 20 Missionen und hol sein Licht zurück.','Vijf monsters hebben elk een stuk van de maan ingeslikt. Spring als Mai, de motninja, door de boomtoppen, voltooi 20 missies en win het maanlicht terug.'],
+load:['กำลังวาดป่า…','Painting the forest…','Der Wald wird gemalt …','Het bos wordt geschilderd…'],
+start:['เริ่มเล่น','Play','Spielen','Spelen'],
+cont:['เล่นต่อ: บท {0} ภารกิจ {1}','Continue: chapter {0}, mission {1}','Weiter: Kapitel {0}, Mission {1}','Verder: hoofdstuk {0}, missie {1}'],
+touch:['นิ้วซ้ายลากจอยเพื่อวิ่ง ดันขึ้นลงเพื่อเล็ง ดันลงตรงๆ เพื่อหย่อนตัวจากกิ่ง ปุ่มขวาแตะค้างได้ กดพุ่งแล้วฟันเพื่อฟันทะลวง กดโดดค้างเพื่อร่อน','Drag on the left to run and aim, or straight down to drop off a branch. Hold the buttons on the right to keep attacking. Dash, then slash to pierce. Hold jump to glide.','Links ziehen, um zu laufen und zu zielen, gerade nach unten, um vom Ast zu fallen. Tasten rechts gedrückt halten für Dauerangriff. Erst Dash, dann Hieb zum Durchstoßen. Sprung halten zum Gleiten.','Sleep links om te rennen en te richten, recht omlaag om van een tak te vallen. Houd de knoppen rechts ingedrukt om te blijven aanvallen. Eerst dash, dan slag om te doorboren. Houd springen vast om te zweven.'],
+turn:['หมุนจอเป็นแนวนอนจะเห็นภาพใหญ่กว่า','Turn your phone sideways for a bigger picture','Im Querformat ist das Bild größer','Draai je telefoon voor een groter beeld'],
+kRun:['วิ่ง','Run','Laufen','Rennen'],
+kJump:['กระโดด กดซ้ำเพื่อโดดสองชั้น กดค้างเพื่อร่อน','Jump, again in the air, hold to glide','Springen, in der Luft nochmal, halten zum Gleiten','Springen, nog eens in de lucht, vasthouden om te zweven'],
+kSlash:['ฟันดาบ ปัดกระสุนกลับได้','Slash, also sends shots back','Hieb, wehrt auch Geschosse ab','Slag, kaatst ook schoten terug'],
+kThrow:['ขว้างเข็มไหม กด ↑ ↓ เพื่อเล็ง','Throw silk needles, aim with ↑ ↓','Seidennadeln werfen, zielen mit ↑ ↓','Zijden naalden werpen, richten met ↑ ↓'],
+kDash:['พุ่งหลบ','Dash','Dash zum Ausweichen','Dash om te ontwijken'],
+kCutK:['พุ่ง + ฟัน','Dash + slash','Dash + Hieb','Dash + slag'],
+kCut:['ฟันทะลวงเป็นเส้นตรง','Piercing cut','Durchstoßender Hieb','Doorborende slag'],
+kStorm:['พายุจันทร์ เมื่อเกจเต็ม','Moon storm when the gauge is full','Mondsturm bei voller Leiste','Maanstorm bij volle meter'],
+kDrop:['หย่อนตัวลงจากกิ่ง','Drop off a branch','Vom Ast fallen lassen','Van een tak vallen'],
+paused:['พักก่อน','Paused','Pause','Pauze'],resume:['เล่นต่อ','Resume','Weiter','Verder'],home:['กลับหน้าแรก','Main menu','Hauptmenü','Hoofdmenu'],
+mute:['ปิดเสียง','Sound off','Ton aus','Geluid uit'],unmute:['เปิดเสียง','Sound on','Ton an','Geluid aan'],
+full:['เต็มจอ','Full screen','Vollbild','Volledig scherm'],noFull:['เบราว์เซอร์ไม่อนุญาตเต็มจอ','Full screen is blocked','Vollbild ist blockiert','Volledig scherm geblokkeerd'],
+screen:['หน้าจอเกม','Game screen','Spielfläche','Speelscherm'],
+bj:['โดด','Jump','Sprung','Spring'],ba:['ฟัน','Slash','Hieb','Slag'],bt:['ขว้าง','Throw','Wurf','Werp'],bs:['พุ่ง','Dash','Dash','Dash'],bb:['พายุ','Storm','Sturm','Storm'],
+s0:['ป่าหิ่งห้อย','Firefly Forest','Glühwürmchenwald','Vuurvliegjesbos'],s1:['บึงแดงยามสนธยา','Red Dusk Marsh','Roter Abendsumpf','Rood Schemermoeras'],s2:['ยอดไม้เหนือเมฆ','Treetops above the Clouds','Wipfel über den Wolken','Toppen boven de Wolken'],
+label:['บท {0} · ภารกิจ {1}','Chapter {0} · Mission {1}','Kapitel {0} · Mission {1}','Hoofdstuk {0} · Missie {1}'],
+m0:['จุดโคมใหญ่ให้ครบ 3 ดวง ตำแหน่งโคมสุ่มใหม่ทุกครั้ง แล้วประตูจันทร์ทางขวาสุดจะเปิด','Light 3 great lanterns. They hang somewhere new every time. Then the moon gate on the far right opens.','Entzünde 3 große Laternen. Sie hängen jedes Mal woanders. Dann öffnet sich das Mondtor ganz rechts.','Steek 3 grote lantaarns aan. Ze hangen elke keer ergens anders. Daarna gaat de maanpoort helemaal rechts open.'],
+m1:['ศัตรูตัวหนึ่งซ่อนกุญแจไว้ กำจัดพวกมันจนกว่ากุญแจจะหล่น แล้วเก็บกลับไปเปิดประตูที่จุดเริ่มต้น','One of the foes hides a key. Defeat them until it drops, then carry it back to the gate where you started.','Einer der Gegner versteckt einen Schlüssel. Besiege sie, bis er fällt, und bring ihn zum Tor am Startpunkt zurück.','Een van de vijanden verbergt een sleutel. Versla ze tot hij valt en breng hem terug naar de poort bij het begin.'],
+m2:['กำจัดเป้าหมาย 7 ตัวที่มีจันทร์แดงลอยเหนือหัว มันอึดกว่าตัวทั่วไป 3 เท่า และตัวที่เจ็ดไวมาก แล้วประตูจันทร์ทางขวาสุดจะเปิด','Defeat 7 targets marked by a red moon. They are 3 times as tough as the others, and the seventh is very fast. Then the moon gate on the far right opens.','Besiege 7 Ziele mit rotem Mond über dem Kopf. Sie halten 3-mal so viel aus, und das siebte ist sehr schnell. Dann öffnet sich das Mondtor ganz rechts.','Versla 7 doelwitten met een rode maan boven hun hoofd. Ze zijn 3 keer zo taai en de zevende is erg snel. Daarna gaat de maanpoort helemaal rechts open.'],
+w1:['ระวังคางคกเตา พ่นไฟได้ใกล้ๆ แต่เจ็บมาก','Beware the furnace toad: its fire is short but hurts.','Vorsicht, Ofenkröte: Ihr Feuer reicht nicht weit, tut aber weh.','Pas op voor de ovenpad: zijn vuur reikt niet ver, maar doet pijn.'],
+w2:['ระวังขุนด้วงดาบ มันฟันเข็มไหมทิ้งหมด ต้องเข้าไปฟันระยะประชิด','Beware the beetle swordsman: it cuts every needle down, so fight it up close.','Vorsicht, Käferritter: Er zerschlägt jede Nadel, also kämpf aus der Nähe.','Pas op voor de keverridder: hij slaat elke naald weg, dus vecht van dichtbij.'],
+w3:['ระวังกระรอกลูกสน อย่าอยู่ใกล้ลูกสนที่กะพริบ มันจะระเบิด','Beware the pinecone squirrel: keep away from blinking cones, they explode.','Vorsicht, Zapfenhörnchen: Bleib weg von blinkenden Zapfen, sie explodieren.','Pas op voor de dennenappeleekhoorn: blijf weg van knipperende appels, ze ontploffen.'],
+w4:['ระวังค้างคาวพัดคู่ ยิงสามแฉกและปัดเข็มไหมได้','Beware the fan bat: it throws three blades at once and swats needles away.','Vorsicht, Fächerfledermaus: Sie wirft drei Klingen zugleich und schlägt Nadeln weg.','Pas op voor de waaiervleermuis: hij werpt drie messen tegelijk en slaat naalden weg.'],
+h1:['บทนี้จะมีประตูวาร์ปโผล่มาเป็นระยะ','Warp portals open here from time to time.','Hier öffnen sich ab und zu Warp-Portale.','Hier gaan af en toe warpportalen open.'],
+h2:['บทนี้จะมีลมแรงพัดซ้ายบ้างขวาบ้าง','Strong gusts blow left or right here.','Hier wehen starke Böen nach links oder rechts.','Hier waaien harde windvlagen naar links of rechts.'],
+h3:['บทนี้จะมืดลงเป็นระยะจนมองไม่เห็นศัตรู','Darkness falls here from time to time and hides the foes.','Hier wird es ab und zu dunkel, und die Gegner sind unsichtbar.','Hier wordt het af en toe donker en zie je de vijanden niet.'],
+h4:['บทนี้จะมีหนามผุดตรงจุดที่คุณยืน เห็นพื้นเรืองแสงแล้วรีบออก','Thorns burst out where you stand. Move when the ground glows.','Dornen brechen dort hervor, wo du stehst. Lauf, wenn der Boden glüht.','Doorns schieten op waar je staat. Ga weg als de grond gloeit.'],
+e1:['ประตูวาร์ป','Warp','Warp','Warp'],e2:['ลมแรง','Wind','Wind','Wind'],e3:['มืดสนิท','Darkness','Dunkelheit','Duisternis'],e4:['หนาม','Thorns','Dornen','Doorns'],
+n1:['ประตูวาร์ปเปิดแล้ว!','A warp has opened!','Ein Warp ist offen!','Er is een warp open!'],n2l:['ลมแรงพัดไปทางซ้าย!','Wind to the left!','Wind nach links!','Wind naar links!'],n2r:['ลมแรงพัดไปทางขวา!','Wind to the right!','Wind nach rechts!','Wind naar rechts!'],n3:['ความมืดกำลังมา!','Darkness falls!','Es wird dunkel!','Het wordt donker!'],n4:['ระวังหนามใต้เท้า!','Thorns below you!','Dornen unter dir!','Doorns onder je!'],
+b0n:['ราชินีเค้า','The Owl Queen','Die Eulenkönigin','De Uilenkoningin'],b1n:['พญาตะขาบโคม','The Lantern Centipede','Der Laternen-Hundertfüßer','De Lantaarnduizendpoot'],b2n:['นางพญาไหมดำ','The Black Silk Weaver','Die Schwarzseidenweberin','De Zwartezijdeweefster'],b3n:['แม่ทัพกวางศิลา','The Stone Stag General','Der Steinhirsch-General','De Stenen Hertgeneraal'],b4n:['จันทร์ดับ','Moon Eclipse','Mondfinsternis','Maansverduistering'],
+b0t:['ราชินีเค้ากลืนจันทร์เสี้ยวแรกไว้ ปัดขนนกของนางกลับไปด้วยดาบ','She swallowed the first slice of the moon. Knock her feathers back with your blade.','Sie hat das erste Stück des Mondes verschluckt. Schlag ihre Federn mit der Klinge zurück.','Zij slikte het eerste stuk van de maan in. Sla haar veren terug met je zwaard.'],
+b1t:['โคมที่หายไปจากหมู่บ้านไปอยู่บนหลังพญาตะขาบทั้งหมด ฟันได้ทุกปล้อง แต่ระวังตอนมันพุ่ง','It carries every lantern the village lost. You can hit any segment, but watch out when it charges.','Er trägt alle verlorenen Laternen des Dorfes. Jedes Glied ist verwundbar, aber pass auf, wenn er losschießt.','Hij draagt alle verdwenen lantaarns van het dorp. Elk segment is te raken, maar pas op als hij aanvalt.'],
+b2t:['แมงมุมในหน้ากากกระเบื้องทอความมืดคลุมป่า เมื่อนางทิ้งตัวลงพื้น นั่นคือโอกาสของคุณ','A spider in a porcelain mask weaves darkness over the forest. When she drops to the ground, strike.','Eine Spinne mit Porzellanmaske webt Dunkelheit über den Wald. Wenn sie zu Boden fällt, schlag zu.','Een spin met een porseleinen masker weeft duisternis over het bos. Sla toe als ze op de grond valt.'],
+b3t:['รูปสลักที่ลืมไปแล้วว่าเคยปกป้องป่านี้ หลบขึ้นกิ่งไม้เมื่อมันก้มหัว','A statue that forgot it once guarded this forest. Jump to a branch when it lowers its head.','Eine Statue, die vergessen hat, dass sie den Wald einst beschützte. Spring auf einen Ast, wenn sie den Kopf senkt.','Een standbeeld dat vergat dat het dit bos ooit beschermde. Spring op een tak als het zijn kop laat zakken.'],
+b4t:['ผีเสื้อยักษ์ผู้กลืนเสี้ยวสุดท้าย เงาของไหมเองในคืนที่ไม่มีแสง','The giant moth that swallowed the last slice: Mai’s own shadow on a night without light.','Die Riesenmotte, die das letzte Stück verschluckte: Mais eigener Schatten in einer Nacht ohne Licht.','De reuzenmot die het laatste stuk inslikte: Mais eigen schaduw in een nacht zonder licht.'],
+b0w:['ราชินีเค้าสิ้นฤทธิ์ จันทร์กลับมาหนึ่งเสี้ยว','The first slice of the moon is back','Das erste Stück des Mondes ist zurück','Het eerste stuk van de maan is terug'],b1w:['โคมทุกดวงหลุดเป็นอิสระ จันทร์กลับมาสองเสี้ยว','The lanterns are free. Two slices are back','Die Laternen sind frei. Zwei Stücke sind zurück','De lantaarns zijn vrij. Twee stukken zijn terug'],b2w:['ใยดำขาดสะบั้น จันทร์กลับมาสามเสี้ยว','The black web is torn. Three slices are back','Das schwarze Netz ist zerrissen. Drei Stücke sind zurück','Het zwarte web is kapot. Drie stukken zijn terug'],b3w:['กวางศิลาหลับลงอย่างสงบ จันทร์กลับมาสี่เสี้ยว','The stag sleeps in peace. Four slices are back','Der Hirsch schläft in Frieden. Vier Stücke sind zurück','Het hert slaapt in vrede. Vier stukken zijn terug'],b4w:['จันทร์กลับคืนฟ้าเต็มดวง','The whole moon is back in the sky','Der ganze Mond steht wieder am Himmel','De hele maan staat weer aan de hemel'],
+keyDrop:['กุญแจหล่นแล้ว! รีบเก็บเลย','The key dropped! Grab it','Der Schlüssel ist gefallen! Hol ihn dir','De sleutel is gevallen! Pak hem'],keyGot:['ได้กุญแจแล้ว! กลับไปที่ประตูจุดเริ่มต้น','Got the key! Back to the starting gate','Schlüssel geholt! Zurück zum Tor am Start','Sleutel gepakt! Terug naar de poort bij het begin'],
+last:['เป้าหมายตัวสุดท้ายมาแล้ว มันไวมาก!','The last target is here, and it is fast!','Das letzte Ziel ist da, und es ist schnell!','Het laatste doelwit is er, en het is snel!'],target:['เป้าหมาย {0} / 7','Target {0} / 7','Ziel {0} / 7','Doelwit {0} / 7'],seven:['ครบเจ็ดตัวแล้ว! ประตูจันทร์เปิดอยู่ทางขวา','All seven down! The gate is open on the right','Alle sieben besiegt! Das Tor rechts ist offen','Alle zeven verslagen! De poort rechts is open'],
+dead:['แสงของไหมดับลง… เริ่มภารกิจนี้ใหม่','Mai’s light went out… the mission starts over','Mais Licht ist erloschen … die Mission beginnt neu','Mais licht is gedoofd… de missie begint opnieuw'],again:['เริ่มภารกิจใหม่ · Lv {0}','Mission restarted · Lv {0}','Mission neu gestartet · Lv {0}','Missie opnieuw gestart · Lv {0}'],rage:['จันทร์ดับกางปีกเต็มที่','The eclipse spreads its wings','Die Finsternis breitet ihre Flügel aus','De verduistering spreidt haar vleugels'],
+lv0:['เข็มไหมเบา','Light needle','Leichte Nadel','Lichte naald'],lv1:['เข็มไหมสามแฉก','Triple needles','Dreifachnadeln','Drievoudige naalden'],lv2:['ดาบวงกว้าง ฟันแรงขึ้น','Wide, stronger blade','Breite, stärkere Klinge','Breder, sterker zwaard'],lv3:['เงาไหมช่วยฟัน','Silk shadow slashes','Seidenschatten schlägt zu','Zijden schaduw slaat mee'],lv4:['เงาไหมขว้างเข็มได้','Silk shadow throws','Seidenschatten wirft','Zijden schaduw werpt'],lv5:['เงาไหมสองตน','Two silk shadows','Zwei Seidenschatten','Twee zijden schaduwen'],lvMax:['Lv 5 สูงสุดแล้ว พลังชีวิต +2','Lv 5 is the maximum. Health +2','Lv 5 ist das Maximum. Leben +2','Lv 5 is het maximum. Leven +2'],
+lamp:['จุดโคมแล้ว เหลืออีก {0} ดวง','Lantern lit, {0} to go','Laterne brennt, noch {0}','Lantaarn aan, nog {0}'],lamps:['โคมครบแล้ว! ประตูจันทร์เปิดอยู่ทางขวา','All lanterns lit! The gate is open on the right','Alle Laternen brennen! Das Tor rechts ist offen','Alle lantaarns aan! De poort rechts is open'],
+storm:['พายุจันทร์พร้อม · U','Moon storm ready · U','Mondsturm bereit · U','Maanstorm klaar · U'],best:['สถิติ {0}','Best {0}','Rekord {0}','Record {0}'],combo:['{0} ต่อเนื่อง','{0} combo','{0}er-Kombo','{0} combo'],
+off:['ออกเดินทาง','Set out','Aufbrechen','Op pad'],endT:['จันทร์เต็มดวง','Full Moon','Vollmond','Volle maan'],
+endP:['เสี้ยวจันทร์ทั้งห้ากลับคืนฟ้าแล้ว และทุกคืนที่จันทร์ขึ้น จะมีผีเสื้อสีขาวบินผ่านยอดไม้ โดยมีเงาสองตนบินตามไปด้วย คะแนนของคุณ {0} สถิติสูงสุด {1}','All five slices are back in the sky. On every moonlit night a white moth crosses the treetops, and two shadows follow it. Your score: {0}. Best: {1}.','Alle fünf Stücke sind wieder am Himmel. In jeder Mondnacht fliegt eine weiße Motte über die Wipfel, und zwei Schatten folgen ihr. Deine Punkte: {0}. Rekord: {1}.','Alle vijf stukken staan weer aan de hemel. Elke maannacht vliegt er een witte mot over de boomtoppen, gevolgd door twee schaduwen. Jouw score: {0}. Record: {1}.'],
+back:['กลับ','Back','Zurück','Terug'],dbgHelp:['เลือกด่านเพื่อเริ่มทันที การเล่นในโหมดนี้ไม่บันทึกความคืบหน้า','Pick a stage to start it at once. Nothing you do here is saved.','Wähle ein Level, um sofort zu starten. Hier wird nichts gespeichert.','Kies een level om meteen te starten. Hier wordt niets opgeslagen.'],dbgStage:['ด่าน','Stage','Level','Level'],dbgEvent:['เรียกเหตุการณ์ (ระหว่างเล่น)','Trigger an event (while playing)','Ereignis auslösen (im Spiel)','Gebeurtenis starten (tijdens het spel)'],dbgTools:['เครื่องมือ','Tools','Werkzeuge','Hulpmiddelen'],dbgGod:['อมตะ','Invincible','Unverwundbar','Onkwetsbaar'],dbgStorm:['เติมเกจพายุ','Fill storm gauge','Sturmleiste füllen','Stormmeter vullen'],dbgDone:['ผ่านด่านนี้','Clear this stage','Level abschließen','Level voltooien'],dbgKill:['ล้างศัตรู','Clear foes','Gegner entfernen','Vijanden weghalen'],boss:['บอส','Boss','Boss','Baas']};
+const LANG=['th','en','de','nl'];let lg=0;try{lg=Math.max(0,LANG.indexOf(localStorage.getItem('phrai.lang')))}catch{}
+const tr=(k,...a)=>TX[k][lg].replace(/\{(\d)\}/g,(_,i)=>a[i]);
+
 /* ---------- stages ---------- */
 const ST=[
-{name:'ป่าหิ่งห้อย',sky:['#070b26','#143a5e','#3f8f97'],fog:'#5fb0ae',far:['#2c6c80','#1d4d68','#12324e'],trunk:['#0b1528','#1d3548','#4f8d92'],
- leaf:['#0b2233','#12404b','#1f6a66','#58ab90'],rim:'#bff5dc',foe:'#ff7a5c',fly:'#ffe58a',disc:{x:890,y:215,r:150,c:'#f4f3da',h:'#8fe0d8',eat:0},shape:0,seed:11,n:12,lan:[2,6,10],mix:['root','kite','root','mantis'],cap:3,bpm:112,
- text:'โคมใหญ่สามดวงบนยอดไม้ดับไปหมดแล้ว แตะโคมให้ครบ แล้วประตูจันทร์ทางขวาสุดจะเปิด'},
-{name:'บึงแดงยามสนธยา',sky:['#2b1246','#a8386a','#ffb070'],fog:'#ff9e78',far:['#c4566e','#8c3560','#571f4c'],trunk:['#230d2c','#4a1c40','#c9596a'],
- leaf:['#3a0f33','#78203f','#c23d43','#ff8f5a'],rim:'#ffe0a8',foe:'#8ff0ff',fly:'#fff0b8',disc:{x:760,y:400,r:175,c:'#fff0c4',h:'#ffb06a',eat:0},shape:1,seed:29,n:13,lan:[3,7,11],mix:['mantis','kite','jar','root'],cap:4,bpm:126,water:1,
- text:'น้ำในบึงจำแสงสุดท้ายของวันไว้ให้ รีบจุดโคมก่อนที่เงาในน้ำจะตื่น'},
-{name:'ยอดไม้เหนือเมฆ',sky:['#0c0a2c','#33287a','#7a78c8'],fog:'#a9a4ec',far:['#6f67bd','#4d4597','#322b6e'],trunk:['#2c2856','#6a64a0','#e6defa'],
- leaf:['#2b2360','#5a469c','#a274cc','#f3c4ea'],rim:'#ffffff',foe:'#ffb14d',fly:'#b8fff0',disc:{x:930,y:190,r:125,c:'#f7f0ff',h:'#b9a7ff',eat:.55},shape:2,seed:47,n:14,lan:[4,8,12],mix:['jar','mantis','kite','root'],cap:5,bpm:120,aurora:1,
- text:'ที่นี่คือปลายสุดของป่า เหลือจันทร์เพียงเสี้ยว และมีบางอย่างกางปีกอยู่เหนือเมฆ'},
-{name:'รังราชินีเค้า',sky:['#12041c','#4a1240','#b23a4e'],fog:'#d0566a',far:['#7c2a50','#541b42','#321033'],trunk:['#170a20','#3a1838','#b04a5c'],
- leaf:['#1d0c26','#431a3c','#7e2c48','#d8606a'],rim:'#ffc9a8',foe:'#ffc65a',fly:'#ffd9a0',disc:{x:640,y:250,r:200,c:'#ffd8b8',h:'#ff7a5c',eat:.9},shape:0,seed:71,n:4,lan:[],mix:['kite'],cap:0,bpm:138,boss:1,
- text:'ราชินีเค้ากลืนจันทร์ไว้ทั้งดวง ปัดขนนกของนางกลับไปด้วยดาบ แล้วทวงแสงคืนมา'}];
+{sky:['#070b26','#143a5e','#3f8f97'],fog:'#5fb0ae',far:['#2c6c80','#1d4d68','#12324e'],trunk:['#0b1528','#1d3548','#4f8d92'],
+ leaf:['#0b2233','#12404b','#1f6a66','#58ab90'],rim:'#bff5dc',foe:'#ff7a5c',fly:'#ffe58a',disc:{x:890,y:215,r:150,c:'#f4f3da',h:'#8fe0d8',eat:0},shape:0,seed:11,n:12,lan:[2,6,10],mix:['root','kite','root','mantis'],cap:3,bpm:112},
+{sky:['#2b1246','#a8386a','#ffb070'],fog:'#ff9e78',far:['#c4566e','#8c3560','#571f4c'],trunk:['#230d2c','#4a1c40','#c9596a'],
+ leaf:['#3a0f33','#78203f','#c23d43','#ff8f5a'],rim:'#ffe0a8',foe:'#8ff0ff',fly:'#fff0b8',disc:{x:760,y:400,r:175,c:'#fff0c4',h:'#ffb06a',eat:0},shape:1,seed:29,n:13,lan:[3,7,11],mix:['mantis','kite','jar','root'],cap:4,bpm:126,water:1},
+{sky:['#0c0a2c','#33287a','#7a78c8'],fog:'#a9a4ec',far:['#6f67bd','#4d4597','#322b6e'],trunk:['#2c2856','#6a64a0','#e6defa'],
+ leaf:['#2b2360','#5a469c','#a274cc','#f3c4ea'],rim:'#ffffff',foe:'#ffb14d',fly:'#b8fff0',disc:{x:930,y:190,r:125,c:'#f7f0ff',h:'#b9a7ff',eat:.55},shape:2,seed:47,n:14,lan:[4,8,12],mix:['jar','mantis','kite','root'],cap:5,bpm:120,aurora:1},
+{sky:['#12041c','#4a1240','#b23a4e'],fog:'#d0566a',far:['#7c2a50','#541b42','#321033'],trunk:['#170a20','#3a1838','#b04a5c'],
+ leaf:['#1d0c26','#431a3c','#7e2c48','#d8606a'],rim:'#ffc9a8',foe:'#ffc65a',fly:'#ffd9a0',disc:{x:640,y:250,r:200,c:'#ffd8b8',h:'#ff7a5c',eat:.9},shape:0,seed:71,n:4,lan:[],mix:['kite'],cap:0,bpm:138,boss:1}];
 let GY=1600,LH=GY+110; // ground line and level height, set by build()
 /* Five chapters replay the four settings with new colours, layouts and foes.
    Stage number n = chapter*4 + mission: 0 lanterns, 1 key dropped by a foe, 2 hunt for seven marked foes, the last one swift, 3 boss. */
 const CH=[
 {hue:0,sat:1,lum:1},
-{hue:-48,sat:.95,lum:1,foe:'fire',warn:'ระวังคางคกเตา พ่นไฟได้ใกล้ๆ แต่เจ็บมาก'},
-{hue:62,sat:.78,lum:1,foe:'guard',warn:'ระวังขุนด้วงดาบ มันฟันเข็มไหมทิ้งหมด ต้องเข้าไปฟันระยะประชิด'},
-{hue:128,sat:.62,lum:.97,foe:'bomb',warn:'ระวังกระรอกลูกสน อย่าอยู่ใกล้ลูกสนที่กะพริบ มันจะระเบิด'},
-{hue:-95,sat:.8,lum:.9,foe:'fan',warn:'ระวังค้างคาวพัดคู่ ยิงสามแฉกและปัดเข็มไหมได้'}];
-const MIS=['จุดโคมใหญ่บนยอดไม้ให้ครบ 3 ดวง แล้วประตูจันทร์ทางขวาสุดจะเปิด','ศัตรูตัวหนึ่งซ่อนกุญแจไว้ กำจัดพวกมันจนกว่ากุญแจจะหล่น แล้วเก็บกลับไปเปิดประตูที่จุดเริ่มต้น','กำจัดเป้าหมาย 7 ตัวที่มีจันทร์แดงลอยเหนือหัว มันอึดกว่าตัวทั่วไป 3 เท่า และตัวที่เจ็ดไวมาก แล้วประตูจันทร์ทางขวาสุดจะเปิด',''];
-const BOSS=[
-{n:'ราชินีเค้า',hp:220,t:'ราชินีเค้ากลืนจันทร์เสี้ยวแรกไว้ ปัดขนนกของนางกลับไปด้วยดาบ',w:'ราชินีเค้าสิ้นฤทธิ์ จันทร์กลับมาหนึ่งเสี้ยว'},
-{n:'พญาตะขาบโคม',hp:360,t:'โคมที่หายไปจากหมู่บ้านไปอยู่บนหลังพญาตะขาบทั้งหมด ฟันได้ทุกปล้อง แต่ระวังตอนมันพุ่ง',w:'โคมทุกดวงหลุดเป็นอิสระ จันทร์กลับมาสองเสี้ยว'},
-{n:'นางพญาไหมดำ',hp:440,t:'แมงมุมในหน้ากากกระเบื้องทอความมืดคลุมป่า เมื่อนางทิ้งตัวลงพื้น นั่นคือโอกาสของคุณ',w:'ใยดำขาดสะบั้น จันทร์กลับมาสามเสี้ยว'},
-{n:'แม่ทัพกวางศิลา',hp:520,t:'รูปสลักที่ลืมไปแล้วว่าเคยปกป้องป่านี้ หลบขึ้นกิ่งไม้เมื่อมันก้มหัว',w:'กวางศิลาหลับลงอย่างสงบ จันทร์กลับมาสี่เสี้ยว'},
-{n:'จันทร์ดับ',hp:680,t:'ผีเสื้อยักษ์ผู้กลืนเสี้ยวสุดท้าย เงาของไหมเองในคืนที่ไม่มีแสง',w:'จันทร์กลับคืนฟ้าเต็มดวง'}];
+{hue:-48,sat:.95,lum:1,foe:'fire'},
+{hue:62,sat:.78,lum:1,foe:'guard'},
+{hue:128,sat:.62,lum:.97,foe:'bomb'},
+{hue:-95,sat:.8,lum:.9,foe:'fan'}];
+const BOSS=[{hp:220},{hp:360},{hp:440},{hp:520},{hp:680}];
 function tint(hex,C){const n=parseInt(hex.slice(1),16),R=(n>>16)/255,Gn=(n>>8&255)/255,B=(n&255)/255,M=Math.max(R,Gn,B),m=Math.min(R,Gn,B),d=M-m;let h=0,l=(M+m)/2,q=d?d/(1-Math.abs(2*l-1)):0;
  if(d)h=M===R?(Gn-B)/d%6:M===Gn?(B-R)/d+2:(R-Gn)/d+4;h=((h*60+C.hue)%360+360)%360;q=Math.min(1,q*C.sat);l=Math.min(1,l*C.lum);
  const a=q*Math.min(l,1-l),k=i=>{const u=(i+h/30)%12;return Math.round(255*(l-a*Math.max(-1,Math.min(u-3,9-u,1)))).toString(16).padStart(2,'0')};return'#'+k(0)+k(8)+k(4)}
@@ -139,7 +203,8 @@ function stage(n){const c=n>>2,m=n&3,B=ST[m],C=CH[c],t=v=>typeof v==='string'&&v
  for(const k in B)if(Array.isArray(B[k])&&k!=='lan'&&k!=='mix')P[k]=B[k].map(t);else if(k==='rim'||k==='fog'||k==='foe')P[k]=t(B[k]);
  P.disc={...B.disc,h:t(B.disc.h)};if(P.boss)P.disc.eat=[.9,.76,.62,.5,.95][c];if(m===1){P.n=6;P.lan=[]}if(m===2){P.n=8;P.lan=[]}
  for(let i=1;i<=c;i++)P.mix.push(CH[i].foe);if(c)P.mix.push(C.foe,C.foe);P.bpm+=c*3;
- P.title=m===3?BOSS[c].n:B.name;P.label=`บท ${c+1} · ภารกิจ ${m+1}`;P.text=(m===3?BOSS[c].t:MIS[m])+(m===0&&c?' '+C.warn:'');return P}
+ // read when shown, so a change of language takes effect at once
+ Object.defineProperties(P,{title:{get:()=>tr(m===3?`b${c}n`:'s'+m)},label:{get:()=>tr('label',c+1,m+1)},text:{get:()=>tr(m===3?`b${c}t`:'m'+m)+(m===0&&c?' '+tr('w'+c)+' '+tr('h'+c):'')}});return P}
 
 /* ---------- painting the forest ---------- */
 function leafShape(x,s,l){x.beginPath();
@@ -216,7 +281,7 @@ function build(si){const P=stage(si);GY=P.m===1?2600:1600;LH=GY+110;const r=rng(
   let y=GY-215-r()*45;const lim=P.boss?GY-560:470;let k=0;while(y>lim){const len=190+r()*110;plats.push({tx:X,x:side>0?X-55:X-len,w:len+55,y,tree:i,k:k++});
    const tip=X+side*len;front.push({x:tip-side*30,y:y+42,s:.55+r()*.2,c:cl[k%4],p:r()*9,f:side});if(r()<.6)hang.push({x:X+side*len*(.45+r()*.4),y:y+16,l:50+r()*70,p:r()*9});
    side*=-1;y-=195+r()*50}}
- const lans=P.lan.map((t,i)=>{const b=plats.filter(p=>p.tree===t).pop();b.w+=30;return{x:b.x+b.w*(b.x+b.w/2>b.tx?.68:.32),y:b.y,lit:0,a:0}});
+ const lans=P.lan.map((_,i)=>{const lo=1+Math.floor(i*(P.n-1)/3),hi=1+Math.floor((i+1)*(P.n-1)/3),t=lo+Math.random()*(hi-lo)|0,o=plats.filter(q=>q.tree===t&&!(t===P.n>>1&&q.k===2)),b=o[Math.random()*o.length|0];b.lamp=1;return{x:b.x+b.w*(b.x+b.w/2>b.tx?.66:.34),y:b.y,lit:0,a:0}}); // one in each third of the forest, on any branch
  if(!P.boss)for(let i=0;i<P.n-1;i++)if(i%3===1){const a=trees[i].X+110,b=trees[i+1].X-110;if(b-a>110)plats.push({x:a-40,w:b-a+80,y:GY-560-(i%2)*230,bridge:1,tree:-1});if(P.m===1)plats.push({x:a-40,w:b-a+80,y:GY-1290-(i%2)*230,bridge:1,tree:-1})}
  const mid=plats.filter(q=>q.tree===(P.boss?1:P.n>>1))[P.boss?1:2],key=P.m===1?{x:0,y:0,vy:0,on:0,got:0}:null,up={x:mid.x+mid.w/2,y:mid.y-135,got:0};
  const CW=800,ch=[];const decor=rng(P.seed+100),grass=[];
@@ -238,12 +303,12 @@ function build(si){const P=stage(si);GY=P.m===1?2600:1600;LH=GY+110;const r=rng(
 /* ---------- state ---------- */
 const G={mode:'title',t:0,score:0,best:0,shake:0,stop:0,slow:0,flash:0,combo:0,ct:0,foes:[],sh:[],es:[],pt:[],it:[],rings:[],spawn:2,boss:null,note:'',nt:0,win:0,dead:0};
 try{G.best=+localStorage.getItem('phrai.best')||0;G.prog=clamp(+localStorage.getItem('phrai.stage')||0,0,19);G.slv=clamp(+localStorage.getItem('phrai.lv')||0,0,5)}catch{G.prog=G.slv=0}
-G.lv=0;G.s0=0;G.hz=[];
-const save=()=>{G.best=Math.max(G.best,G.score);try{localStorage.setItem('phrai.best',G.best);localStorage.setItem('phrai.stage',G.prog);localStorage.setItem('phrai.lv',G.slv)}catch{}};
+G.lv=0;G.s0=0;G.hz=[];G.ev=null;G.evt=20;G.dbg=G.test=G.god=0;
+const save=()=>{if(G.test)return;G.best=Math.max(G.best,G.score);try{localStorage.setItem('phrai.best',G.best);localStorage.setItem('phrai.stage',G.prog);localStorage.setItem('phrai.lv',G.slv)}catch{}};
 const cam={x:0,y:0};let p;
 const hero=(x,y)=>({x,y,vx:0,vy:0,f:1,on:1,hp:6,inv:0,jumps:0,atk:0,ac:0,dir:1,tc:0,dash:0,dc:0,run:0,gl:0,en:0,pow:0,sq:0,coy:0,buf:0,drop:0,da:0,hit:new Set(),hist:[],sh:[],
  cl:[0,1].map(k=>[...Array(10)].map((_,i)=>({x:x-i*8,y:y-55,px:x-i*8,py:y-55})))});
-function start(si){if(L)for(const c of[...L.ch,...L.lay.map(l=>l.c),L.sky,L.rays,L.mist])c.width=c.height=0;L=build(si);const en=p?p.en:0;p=hero(L.P.boss||L.P.m===1?330:150,GY);p.en=en;Object.assign(G,{hz:[],tsp:1,foes:[],sh:[],es:[],pt:[],it:[],rings:[],spawn:2.5,boss:null,win:0,dead:0,combo:0,shake:0,slow:0,stop:0});
+function start(si){if(L)for(const c of[...L.ch,...L.lay.map(l=>l.c),L.sky,L.rays,L.mist])c.width=c.height=0;L=build(si);const en=p?p.en:0;p=hero(L.P.boss||L.P.m===1?330:150,GY);p.en=en;Object.assign(G,{hz:[],tsp:1,ev:null,evt:rnd(15,25),foes:[],sh:[],es:[],pt:[],it:[],rings:[],spawn:2.5,boss:null,win:0,dead:0,combo:0,shake:0,slow:0,stop:0});
  if(L.P.boss)G.boss=makeBoss(L.P.c);
  cam.x=clamp(p.x-500,0,L.WL-W);cam.y=LH-H}
 
@@ -255,8 +320,8 @@ addEventListener('keydown',e=>{const k=MAP[e.code];if((e.code==='Escape'||e.code
 addEventListener('keyup',e=>{const k=MAP[e.code];if(k)up(k)});
 addEventListener('blur',()=>{for(const k in K)K[k]=0;if(G.mode==='play')pause()});
 /* touch: a stick that starts wherever the left thumb lands, and buttons the right thumb can slide between */
-const T=$('touch'),fing=new Map();T.innerHTML='<div id="stick"><div id="knob"></div></div><button id="pz" type="button" aria-label="หยุดพัก"></button>';
-for(const[k,t,x,y]of[['j','โดด',0,0],['a','ฟัน',1.12,.12],['t','ขว้าง',.12,1.12],['s','พุ่ง',1.24,1.24],['b','พายุ',2.24,.2]]){const b=document.createElement('button');b.type='button';b.textContent=t;b.dataset.k=k;b.tabIndex=-1;b.style.cssText=`--x:${x};--y:${y}`;T.append(b)}
+const T=$('touch'),fing=new Map();T.innerHTML='<div id="stick"><div id="knob"></div></div><button id="pz" type="button" aria-label="Pause"></button>';
+for(const[k,x,y]of[['j',0,0],['a',1.12,.12],['t',.12,1.12],['s',1.24,1.24],['b',2.24,.2]]){const b=document.createElement('button');b.type='button';b.dataset.k=k;b.tabIndex=-1;b.style.cssText=`--x:${x};--y:${y}`;T.append(b)}
 const stick=$('stick'),knob=$('knob'),bOf=k=>T.querySelector(`[data-k=${k}]`),setK=(k,on)=>on?K[k]||down(k):K[k]&&up(k);
 const press=(q,k)=>{if(q.k===k)return;const o=q.k;q.k=k;if(o&&![...fing.values()].some(z=>z.k===o)){up(o);bOf(o).classList.remove('dn')}if(k){down(k);bOf(k).classList.add('dn')}};
 const under=e=>document.elementFromPoint(e.clientX,e.clientY)?.closest?.('#touch [data-k]')?.dataset.k;
@@ -289,7 +354,7 @@ function hiss(t,d,v,f1,f2,q=1,out=mas){const s=A.createBufferSource(),b=A.create
 const SFX={jump:t=>{hiss(t,.16,.14,500,1500);tone(300,t,.14,.08,'sine',mas,620)},slash:t=>{hiss(t,.15,.4,3200,700,1.4)},throw:t=>{hiss(t,.09,.2,5200,2600,3)},hit:t=>{tone(210,t,.1,.3,'triangle',mas,80);hiss(t,.07,.35,2400,800)},
  kill:t=>{tone(170,t,.24,.35,'triangle',mas,45);hiss(t,.28,.3,3600,300);tone(880,t+.03,.3,.06,'sine',rev,1320)},hurt:t=>{tone(330,t,.3,.3,'sawtooth',mas,90);hiss(t,.2,.3,900,200)},dash:t=>hiss(t,.2,.3,700,3600,1.2),
  get:t=>{tone(1180,t,.12,.08,'sine',mas,1570)},bell:t=>{[440,660,880,1108,1320].forEach((f,i)=>{tone(f,t+i*.07,1.8,.13,'sine',mas);tone(f*2.01,t+i*.07,.8,.04,'sine',rev)})},parry:t=>{tone(1650,t,.25,.2,'triangle',mas,1200)},
- boom:t=>{tone(120,t,.5,.6,'sine',mas,30);hiss(t,.45,.6,1800,120,.6)},fire:t=>hiss(t,.7,.35,420,900,.7),up:t=>{[523,659,784,1046,1318,1568].forEach((f,i)=>{tone(f,t+i*.06,.9,.12,'triangle',mas);tone(f*2,t+i*.06,.5,.05,'sine',rev)})},burst:t=>{tone(90,t,1.1,.6,'sine',mas,32);hiss(t,.9,.5,300,5200);[523,659,784,1046].forEach((f,i)=>tone(f,t+i*.05,1.2,.1,'sine',rev))},owl:t=>{tone(420,t,.7,.3,'sawtooth',rev,170,.08);tone(310,t,.6,.25,'triangle',mas,150,.08)}};
+ boom:t=>{tone(120,t,.5,.6,'sine',mas,30);hiss(t,.45,.6,1800,120,.6)},wind:t=>{for(let i=0;i<4;i++)hiss(t+i*1.2,1.8,.16,i%2?380:620,i%2?900:420,.8)},fire:t=>hiss(t,.7,.35,420,900,.7),up:t=>{[523,659,784,1046,1318,1568].forEach((f,i)=>{tone(f,t+i*.06,.9,.12,'triangle',mas);tone(f*2,t+i*.06,.5,.05,'sine',rev)})},burst:t=>{tone(90,t,1.1,.6,'sine',mas,32);hiss(t,.9,.5,300,5200);[523,659,784,1046].forEach((f,i)=>tone(f,t+i*.05,1.2,.1,'sine',rev))},owl:t=>{tone(420,t,.7,.3,'sawtooth',rev,170,.08);tone(310,t,.6,.25,'triangle',mas,150,.08)}};
 const sfx=n=>{if(A&&!muted)SFX[n](A.currentTime)};
 // original themes: scale degrees per 8th note, "." rests
 const SC=[[0,2,3,7,9],[0,1,5,7,8],[0,2,4,7,11],[0,1,4,5,8]],ROOT=[57,55,59,52];
@@ -356,10 +421,10 @@ function explode(x,y){shake(16);sfx('boom');ring(x,y,150,'#ffb347',.45);boom(x,y
 function hazards(dt){for(const h of G.hz){h.t+=dt;if(h.k==='bomb'){if(!h.on){h.vy+=1300*dt;h.x+=h.vx*dt;h.on=land(h,dt,h.y+h.vy*dt)}if(h.t>h.f){h.dead=1;explode(h.x,h.y-14)}}
   else{if(h.t>.85&&!h.hit){h.hit=1;shake(7);sfx('hit')}if(h.t>.85&&h.t<1.2&&Math.abs(p.x-h.x)<40)hurt(h.x);if(h.t>1.35)h.dead=1}}G.hz=G.hz.filter(h=>!h.dead)}
 function damage(e,n,dir){if(e===G.boss){if(e.st==='in'||e.st==='die')return;e.hp-=n;if(e.hurt<-.16)e.hurt=.055;boom(e.x+rnd(-40,40),e.y-40+rnd(-40,40),'#ffe2b0',5);sfx('hit');if(e.hp<=.001)bossDie();return}
- e.hp-=n;const lite=n<1;e.hurt=lite?.05:.16;e.vx+=dir*(lite?30:230);sfx('hit');if(!lite){e.tel=0;G.stop=.045}boom(e.x,e.y-e.h/2,'#ffffff',lite?2:5,260);if(e.hp<=.001&&!e.gone){e.gone=1;G.combo++;G.ct=2.6;G.score+=FT[e.t].pt*Math.min(8,G.combo);G.stop=.07;shake(7);sfx('kill');if(L.P.m!==2||e.mark)L.kills++;if(L.key&&!L.key.on&&Math.random()<(L.kills-9)*.2){Object.assign(L.key,{on:1,x:clamp(e.x,60,L.WL-60),y:e.y,vy:-520});sfx('bell');ring(e.x,e.y-45,300,'#ffe08a',.8);say('กุญแจหล่นแล้ว! รีบเก็บเลย',2.6)}if(e.mark&&L.kills===6){G.tsp=1.4;say('เป้าหมายตัวสุดท้ายมาแล้ว มันไวมาก!',2.6);sfx('owl')}else if(e.mark&&L.kills<6)say(`เป้าหมาย ${L.kills} / 7`,1.4);if(e.mark&&L.kills===7){say('ครบเจ็ดตัวแล้ว! ประตูจันทร์เปิดอยู่ทางขวา',3);sfx('bell');G.flash=.35}
+ e.hp-=n;const lite=n<1;e.hurt=lite?.05:.16;e.vx+=dir*(lite?30:230);sfx('hit');if(!lite){e.tel=0;G.stop=.045}boom(e.x,e.y-e.h/2,'#ffffff',lite?2:5,260);if(e.hp<=.001&&!e.gone){e.gone=1;G.combo++;G.ct=2.6;G.score+=FT[e.t].pt*Math.min(8,G.combo);G.stop=.07;shake(7);sfx('kill');if(L.P.m!==2||e.mark)L.kills++;if(L.key&&!L.key.on&&Math.random()<(L.kills-9)*.2){Object.assign(L.key,{on:1,x:clamp(e.x,60,L.WL-60),y:e.y,vy:-520});sfx('bell');ring(e.x,e.y-45,300,'#ffe08a',.8);say(tr('keyDrop'),2.6)}if(e.mark&&L.kills===6){G.tsp=1.4;say(tr('last'),2.6);sfx('owl')}else if(e.mark&&L.kills<6)say(tr('target',L.kills),1.4);if(e.mark&&L.kills===7){say(tr('seven'),3);sfx('bell');G.flash=.35}
   boom(e.x,e.y-e.h/2,L.P.foe,14);ring(e.x,e.y-e.h/2,90,L.P.foe,.35);for(let i=0;i<9;i++)part(e.x,e.y-e.h/2,rnd(-120,120),rnd(-220,-40),rnd(1,1.8),rnd(5,9),L.P.fly,{moth:1,g:-40,p:rnd(9)});
   for(let i=0;i<3;i++)G.it.push({k:'fly',x:e.x,y:e.y-e.h/2,vx:rnd(-160,160),vy:rnd(-260,-60),l:9});const r=Math.random();if(r<.1||(r<.2&&p.hp<3))G.it.push({k:'hp',x:e.x,y:e.y-e.h/2,vx:0,vy:-160,l:11});}}
-function hurt(x,n=1){if(p.inv>0||p.dash>0||G.dead||G.win)return;p.hp-=n;p.inv=1.4;p.vx=Math.sign(p.x-x||1)*420;p.vy=-430;G.stop=.09;G.flash=.35;G.combo=0;shake(14);sfx('hurt');boom(p.x,p.y-45,'#ffb0a0',14);if(p.hp<=0){G.dead=1.9;p.vy=-620;say('แสงของไหมดับลง… เริ่มภารกิจนี้ใหม่',2)}}
+function hurt(x,n=1){if(p.inv>0||p.dash>0||G.dead||G.win||(G.test&&G.god))return;p.hp-=n;p.inv=1.4;p.vx=Math.sign(p.x-x||1)*420;p.vy=-430;G.stop=.09;G.flash=.35;G.combo=0;shake(14);sfx('hurt');boom(p.x,p.y-45,'#ffb0a0',14);if(p.hp<=0){G.dead=1.9;p.vy=-620;say(tr('dead'),2)}}
 
 /* ---------- owl queen ---------- */
 function makeBoss(c){const B=BOSS[c],b={c,x:1200,y:900,vx:0,vy:0,hp:B.hp,max:B.hp,h:60,r:80,st:'in',t:0,f:-1,fl:0,hurt:0,n:0,k:0,eye:0,sg:[]};if(c===1){b.x=2100;b.y=1100;b.sg=[...Array(13)].map((_,i)=>({x:2140+i*44,y:1100}))}if(c===2)b.y=700;if(c===3){b.x=1500;b.y=GY-1000}return b}
@@ -393,7 +458,7 @@ function stagStep(b,dt,rage){const G0=GY-112,W2=L.WL;
  else if(b.st==='leap'){if(b.t<.45){b.f=Math.sign(p.x-b.x)||1;b.tx=p.x}else if(!b.k){b.k=1;b.vx=(b.tx-b.x)/.9;b.vy=-1080}else if(b.k===1){b.vy+=2400*dt;b.x=clamp(b.x+b.vx*dt,110,W2-110);b.y+=b.vy*dt;if(b.y>=G0){b.y=G0;b.k=2;b.t=2;waves(b.x)}}else if(b.t>2.7)idle(b)}
  else if(b.st==='pil'){if(b.t>.35+b.k*.5&&b.k<(rage?5:3)){b.k++;for(const o of[-250,0,250])pillar(p.x+o+rnd(-30,30))}if(b.t>3)idle(b)}
  else{b.f=Math.sign(p.x-b.x)||1;if(b.t>.4+b.k*.4&&b.k<4){b.k++;fan(b,b.x+b.f*90,b.y-120,5,.24,430,'blade')}if(b.t>2.3)idle(b)}}
-function eclipseStep(b,dt,rage){const top=GY-430,mid=L.WL/2;if(b.st!=='dive')b.f=Math.sign(p.x-b.x)||1;if(rage&&!b.ph){b.ph=1;G.flash=.7;G.es=[];ring(b.x,b.y,700,'#d6a8ff',1);shake(20);sfx('burst');say('จันทร์ดับกางปีกเต็มที่',2);b.st='spin';b.t=0;b.k=0}
+function eclipseStep(b,dt,rage){const top=GY-430,mid=L.WL/2;if(b.st!=='dive')b.f=Math.sign(p.x-b.x)||1;if(rage&&!b.ph){b.ph=1;G.flash=.7;G.es=[];ring(b.x,b.y,700,'#d6a8ff',1);shake(20);sfx('burst');say(tr('rage'),2);b.st='spin';b.t=0;b.k=0}
  if(b.st==='in'){drift(b,mid,top,1.3,dt);if(b.t>2.8){idle(b);sfx('owl');shake(14)}}
  else if(b.st==='idle'){drift(b,p.x+Math.sin(G.t*.8)*340,top+Math.sin(G.t*2.1)*40,1.5,dt);if(b.t>(rage?.7:1.3))pick(b,rage?['dive','spin','pil','dust','fan','dive']:['fan','dive','spin','pil'])}
  else if(b.st==='spin'){drift(b,mid,top+20,2.6,dt);if(b.t>.8+b.k*.13&&b.k<(rage?24:17)){b.k++;for(let i=0;i<(rage?4:3);i++){const a=b.k*.27+i/(rage?4:3)*TAU;shot(b.x,b.y,Math.cos(a)*255,Math.sin(a)*255,'orb')}}if(b.t>(rage?4.3:3.4))idle(b)}
@@ -412,7 +477,7 @@ function owlStep(b,dt,rage){b.fl-=b.st==='dive'?dt*3:0;const dx=p.x-b.x;if(b.st!
 }
 function bossFall(b,dt){b.y+=26*dt;b.x+=Math.sin(b.t*60)*2;if(Math.random()<dt*26){boom(b.x+rnd(-110,110),b.y+rnd(-90,80),'#fff2cf',8);shake(8)}for(let i=0;i<2;i++){const s=b.sg.length?b.sg[Math.random()*b.sg.length|0]:b;part(s.x+rnd(-80,80),s.y+rnd(-70,70),rnd(-90,90),rnd(-300,-120),2,rnd(6,11),'#fff2cf',{moth:1,g:-30,p:rnd(9)})}
  if(b.t>3.4){G.boss=null;G.flash=1;ring(b.x,b.y,900,'#fff2cf',1.3);sfx('burst');L.P.disc.eat=[.74,.56,.4,.24,0][b.c];L.sky=skyArt(L.P);G.win=.01}}
-function bossDie(){const b=G.boss;b.st='die';b.t=0;b.hp=0;G.es=[];G.hz=[];G.foes.forEach(e=>damage(e,99,1));G.score+=5000*(b.c+1);G.slow=1.2;sfx('kill');say(BOSS[b.c].w,4)}
+function bossDie(){const b=G.boss;b.st='die';b.t=0;b.hp=0;G.es=[];G.hz=[];G.foes.forEach(e=>damage(e,99,1));G.score+=5000*(b.c+1);G.slow=1.2;sfx('kill');say(tr(`b${b.c}w`),4)}
 
 /* ---------- hero step ---------- */
 function strike(x,y,f,wide,dmg,set){const R=wide?146:64,cx=x+f*(wide?44:52),cy=y-44;
@@ -426,7 +491,6 @@ function shadows(dt){const n=G.lv>=5?2:G.lv>=3?1:0,h=p.hist;let l=h[h.length-1];
  while(p.sh.length<n)p.sh.push({x:p.x,y:p.y,f:p.f,vx:0,vy:0,on:1,run:0,atk:0,q:0,dir:1,hit:new Set()});
  p.sh.forEach((s,k)=>{const q=h[Math.max(0,h.length-1-14*(k+1))],x=s.x,y=s.y;s.x=ease(s.x,q.x,22,dt);s.y=ease(s.y,q.y,22,dt);s.f=q.f;s.on=q.on;s.vx=ease(s.vx,(s.x-x)/dt,14,dt);s.vy=(s.y-y)/dt;s.run+=Math.abs(s.x-x)*.026;s.atk-=dt;
   if(s.q>0){s.q-=dt;if(s.q<=0){s.atk=.2;s.dir=p.dir;s.f=p.f;s.hit.clear()}}if(s.atk>0){s.f=p.f;strike(s.x,s.y,s.f,1,2,s.hit)}})}
-const LV=['','เข็มไหมสามแฉก','ดาบวงกว้าง ฟันแรงขึ้น','เงาไหมช่วยฟัน','เงาไหมขว้างเข็มได้','เงาไหมสองตน'];
 function heroStep(dt){const mv=G.dead||G.win?0:(K.r?1:0)-(K.l?1:0);for(const k of['inv','tc','dc','ac','pow','coy','buf','drop','da'])p[k]-=dt;
  if(G.dead||G.win)for(const k in hitK)hitK[k]=0;
  if(hitK.j)p.buf=.12;if(mv&&p.atk<=0)p.f=mv;
@@ -456,22 +520,39 @@ function heroStep(dt){const mv=G.dead||G.win?0:(K.r?1:0)-(K.l?1:0);for(const k o
  const n=dt*60;p.cl.forEach((c,k)=>{const s=c[0];s.x=p.x-p.f*(7+k*2);s.y=p.y-60+k*6;for(let i=1;i<c.length;i++){const q=c[i],vx=(q.x-q.px)*.9,vy=(q.y-q.py)*.9;q.px=q.x;q.py=q.y;q.x+=vx*n+(-p.f*.55+Math.sin(G.t*4+i*.7+k*2)*.32)*n;q.y+=vy*n+(.34-k*.12+Math.cos(G.t*3+i*.6+k)*.22)*n}
   for(let j=0;j<3;j++)for(let i=1;i<c.length;i++){const a=c[i-1],b=c[i],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,q=(d-8.5)/d;if(i===1){b.x-=dx*q;b.y-=dy*q}else{a.x+=dx*q*.4;a.y+=dy*q*.4;b.x-=dx*q*.6;b.y-=dy*q*.6}if(b.y>GY-2)b.y=GY-2}})}
 
+/* Each chapter from the second on has one event. It strikes 15 to 25 seconds after the last one ended.
+   lead = warning time, d = how long it lasts. */
+const EV=[null,{d:5,lead:0},{d:5,lead:.8},{d:10,lead:.8},{d:5,lead:.9}];
+function callEvent(k){const e=G.ev={k,t:0,...EV[k]};
+ if(k===1){const s=L.plats.map(b=>({x:b.x+b.w/2,y:b.y}));for(let x=120;x<L.WL-100;x+=260)s.push({x,y:GY});const D=q=>Math.hypot(q.x-p.x,q.y-p.y),any=o=>o[Math.random()*o.length|0],near=s.filter(q=>D(q)>170&&D(q)<480),far=s.filter(q=>D(q)>(L.P.boss?620:1100));e.a=any(near.length?near:s);e.b=any(far.length?far:s.filter(q=>q!==e.a));e.cd=0;say(tr('n1'),1.8);sfx('bell')}
+ else if(k===2){e.s=Math.random()<.5?-1:1;say(tr(e.s<0?'n2l':'n2r'),1.8);sfx('wind')}
+ else if(k===3){say(tr('n3'),1.8);sfx('owl')}
+ else{const b=L.plats.filter(b=>p.x>b.x-6&&p.x<b.x+b.w+6&&b.y>=p.y-4).sort((a,b)=>a.y-b.y)[0]||{x:0,w:L.WL,y:GY};e.x0=Math.max(b.x,p.x-105);e.x1=Math.min(b.x+b.w,p.x+105);e.y=b.y;say(tr('n4'),1.4);sfx('throw')}}
+const gust=()=>{const e=G.ev;return e?.k===2?e.s*clamp(Math.min((e.t-.3)*2,(e.d+e.lead-e.t)*2),0,1):0};
+const gloom=()=>{const e=G.ev;return e?.k===3?clamp(Math.min(e.t/.8,(e.d+e.lead-e.t)/.8),0,1):0};
+function warpTo(q){const dx=q.x-p.x,dy=q.y-p.y;ring(p.x,p.y-45,150,'#c9a0ff',.4);p.x=q.x;p.y=q.y;p.vy=-260;p.on=0;p.inv=Math.max(p.inv,.8);p.hist.length=0;for(const c of p.cl)for(const n of c){n.x+=dx;n.px+=dx;n.y+=dy;n.py+=dy}for(const s of p.sh){s.x+=dx;s.y+=dy}
+ cam.x=clamp(p.x-W/2,0,L.WL-W);cam.y=clamp(p.y-H*.6,0,LH-H);G.flash=.5;ring(p.x,p.y-45,220,'#c9a0ff',.5);sfx('dash')}
+function fate(dt){if(G.dead||G.win||G.boss?.st==='die'){G.ev=null;return}const e=G.ev;if(!e){if(L.P.c&&(G.evt-=dt)<=0)callEvent(L.P.c);return}
+ e.t+=dt;if(e.t>=e.d+e.lead){G.ev=null;G.evt=rnd(15,25);return}const live=e.t>e.lead;
+ if(e.k===1){e.cd-=dt;if(e.cd<=0)for(const[a,b]of[[e.a,e.b],[e.b,e.a]])if(Math.hypot(p.x-a.x,p.y-a.y)<54){e.cd=1.2;warpTo(b);break}}
+ else if(e.k===2&&p.dash<=0)p.x=clamp(p.x+gust()*(p.on?165:p.gl?430:285)*dt,24,L.WL-24);
+ else if(e.k===4&&live){if(!e.up){e.up=1;shake(6);sfx('hit')}if(p.x>e.x0-8&&p.x<e.x1+8&&p.y>e.y-36&&p.y<=e.y+3)hurt(p.x+p.f,2)}}
 const done=()=>[L.lans.every(l=>l.lit),!!L.key?.got,L.kills>=7,false][L.P.m];
 function goals(step1){if(G.dead)return;const u=L.up,k=L.key;
- if(!u.got&&Math.hypot(p.x-u.x,p.y-45-u.y)<62){u.got=1;const m=G.lv>=5;G.lv=Math.min(5,G.lv+1);p.hp=Math.min(6,p.hp+2);G.score+=500;G.flash=.5;G.slow=.4;sfx('up');ring(u.x,u.y,420,'#9ff3e4',1);for(let i=0;i<30;i++){const a=i/30*TAU;part(u.x,u.y,Math.cos(a)*rnd(160,420),Math.sin(a)*rnd(160,420),rnd(.8,1.6),rnd(7,13),'#9ff3e4',{moth:1,k:.95,p:rnd(9)})}say(m?'Lv 5 สูงสุดแล้ว พลังชีวิต +2':`Lv ${G.lv} · ${LV[G.lv]}`,3)}
+ if(!u.got&&Math.hypot(p.x-u.x,p.y-45-u.y)<62){u.got=1;const m=G.lv>=5;G.lv=Math.min(5,G.lv+1);p.hp=Math.min(6,p.hp+2);G.score+=500;G.flash=.5;G.slow=.4;sfx('up');ring(u.x,u.y,420,'#9ff3e4',1);for(let i=0;i<30;i++){const a=i/30*TAU;part(u.x,u.y,Math.cos(a)*rnd(160,420),Math.sin(a)*rnd(160,420),rnd(.8,1.6),rnd(7,13),'#9ff3e4',{moth:1,k:.95,p:rnd(9)})}say(m?tr('lvMax'):`Lv ${G.lv} · ${tr('lv'+G.lv)}`,3)}
  if(k&&k.on&&!k.got){k.vy+=1500*step1;land(k,step1,k.y+k.vy*step1)}
- if(k&&k.on&&!k.got&&Math.hypot(p.x-k.x,p.y-k.y)<70){k.got=1;G.score+=1500;G.flash=.4;sfx('bell');ring(k.x,k.y-45,460,'#ffe08a',1);say('ได้กุญแจแล้ว! กลับไปที่ประตูจุดเริ่มต้น',3.4)}}
+ if(k&&k.on&&!k.got&&Math.hypot(p.x-k.x,p.y-k.y)<70){k.got=1;G.score+=1500;G.flash=.4;sfx('bell');ring(k.x,k.y-45,460,'#ffe08a',1);say(tr('keyGot'),3.4)}}
 function step(dt){G.t+=dt;G.nt-=dt;G.shake=Math.max(0,G.shake-dt*40);G.flash=Math.max(0,G.flash-dt*1.6);
  if(G.mode==='play'){if(G.stop>0){G.stop-=dt;return}if(G.slow>0){G.slow-=dt;dt*=.4}
   heroStep(dt);spawner(dt);G.ct-=dt;if(G.ct<0)G.combo=0;
-  for(const e of G.foes){if(e.fast){e.tr.push([e.x,e.y-e.h/2]);if(e.tr.length>14)e.tr.shift()}foeStep(e,dt*(e.fast||1))}if(G.boss)bossStep(G.boss,dt);G.foes=G.foes.filter(e=>!e.gone);
+  for(const e of G.foes){if(e.fast){e.tr.push([e.x,e.y-e.h/2]);if(e.tr.length>14)e.tr.shift()}foeStep(e,dt*(e.fast||1))}if(G.boss)bossStep(G.boss,dt);G.foes=G.foes.filter(e=>!e.gone);fate(dt);
   for(const s of G.sh){s.l-=dt;s.x+=s.vx*dt;s.y+=s.vy*dt;for(const e of G.foes)if(!s.dead){const d=Math.hypot(e.x-s.x,e.y-e.h/2-s.y);if(cuts(e)&&d<e.r+46){s.dead=1;e.pr=.2;e.f=Math.sign(s.x-e.x)||1;boom(s.x,s.y,'#ffffff',5,240);sfx('parry')}else if(d<e.r+(s.big?22:10)){s.dead=1;damage(e,s.d,Math.sign(s.vx))}}const b=G.boss;if(!s.dead&&b&&b.st!=='die'&&touch(b,s.x,s.y,s.big?20:8)){s.dead=1;damage(b,s.d,1)}}G.sh=G.sh.filter(s=>s.l>0&&!s.dead);
   for(const s of G.es){s.l-=dt;s.t+=dt;s.vy+=(s.g||0)*dt;s.x+=s.vx*dt;s.y+=s.vy*dt;if(s.y>GY){s.dead=1;boom(s.x,GY-4,L.P.foe,5,160)}if(!s.dead&&Math.hypot(s.x-p.x,s.y-p.y+42)<s.r+17&&p.dash<=0){if(p.inv<=0)s.dead=1;hurt(s.x)}}G.es=G.es.filter(s=>s.l>0&&!s.dead);hazards(dt);goals(dt);
   for(const i of G.it){i.l-=dt;i.vx*=.97;i.vy=ease(i.vy,Math.sin(G.t*3+i.x)*20,2,dt);const dx=p.x-i.x,dy=p.y-45-i.y,d=Math.hypot(dx,dy);if(d<230&&i.l<8.7){i.x+=dx/d*620*dt;i.y+=dy/d*620*dt}i.x+=i.vx*dt;i.y=Math.min(i.y+i.vy*dt,GY-14);if(d<34){i.l=0;sfx('get');if(i.k==='fly'){p.en=Math.min(1,p.en+.045);G.score+=10}else p.hp=Math.min(6,p.hp+1)}}G.it=G.it.filter(i=>i.l>0);
-  for(const l of L.lans){l.a=ease(l.a,l.lit,2,dt);if(!l.lit&&!G.dead&&Math.hypot(p.x-l.x,p.y-l.y-0)<78){l.lit=1;G.score+=1000;sfx('bell');G.flash=.45;G.slow=.35;ring(l.x,l.y-80,620,L.P.fly,1.1);for(let i=0;i<34;i++)part(l.x,l.y-80,rnd(-300,300),rnd(-360,120),rnd(1.2,2.4),rnd(6,11),L.P.fly,{moth:1,k:.97,p:rnd(9)});for(const e of G.foes)if(Math.hypot(e.x-l.x,e.y-l.y)<520)damage(e,99,1);const n=L.lans.filter(q=>!q.lit).length;say(n?`จุดโคมแล้ว เหลืออีก ${n} ดวง`:'โคมครบแล้ว! ประตูจันทร์เปิดอยู่ทางขวา',3)}}
+  for(const l of L.lans){l.a=ease(l.a,l.lit,2,dt);if(!l.lit&&!G.dead&&Math.hypot(p.x-l.x,p.y-l.y-0)<78){l.lit=1;G.score+=1000;sfx('bell');G.flash=.45;G.slow=.35;ring(l.x,l.y-80,620,L.P.fly,1.1);for(let i=0;i<34;i++)part(l.x,l.y-80,rnd(-300,300),rnd(-360,120),rnd(1.2,2.4),rnd(6,11),L.P.fly,{moth:1,k:.97,p:rnd(9)});for(const e of G.foes)if(Math.hypot(e.x-l.x,e.y-l.y)<520)damage(e,99,1);const n=L.lans.filter(q=>!q.lit).length;say(n?tr('lamp',n):tr('lamps'),3)}}
   if(L.gate){const o=done();L.gate.o=ease(L.gate.o,o?1:0,2,dt);if(o&&!G.win&&Math.abs(p.x-L.gate.x)<50&&p.y>GY-190){G.win=.01;sfx('burst');ring(p.x,p.y-60,500,'#ffffff',1)}}
   if(G.win){G.win+=dt;if(G.win>(L.P.boss?3.5:1.1))finish()}
-  if(G.dead){G.dead-=dt;if(G.dead<=0){G.lv=Math.min(G.lv,1);G.score=G.s0;p.en=0;start(L.si);say('เริ่มภารกิจใหม่ · Lv '+G.lv,2.4);return}}
+  if(G.dead){G.dead-=dt;if(G.dead<=0){G.lv=Math.min(G.lv,1);G.score=G.s0;p.en=0;start(L.si);say(tr('again',G.lv),2.4);return}}
   const tx=clamp(p.x-W/2+p.f*110+p.vx*.12,0,L.WL-W),ty=clamp(p.y-H*.6+clamp(p.vy,-300,600)*.1,0,LH-H);cam.x=ease(cam.x,tx,3.6,dt);cam.y=ease(cam.y,ty,p.vy>500?8:4.6,dt);cam.x=clamp(cam.x,0,L.WL-W)}
  else if(G.mode==='title'){p.vx=0;p.f=1;const m=hitK;for(const k in m)m[k]=0;p.on=1;const x=p.x,y=p.y;heroStep(dt);p.x=x;p.y=y;p.vy=0;p.on=1;cam.x=clamp(p.x-870+Math.sin(G.t*.25)*22,0,L.WL-W);cam.y=clamp(p.y-470+Math.sin(G.t*.32)*14,0,LH-H)}
  for(const q of G.pt){q.l-=dt;const k=Math.pow(q.k,dt*60);q.vx*=k;q.vy=q.vy*k+q.g*dt;q.x+=q.vx*dt+(q.moth?Math.sin(G.t*7+q.p)*60*dt:0);q.y+=q.vy*dt}G.pt=G.pt.filter(q=>q.l>0);
@@ -547,6 +628,10 @@ function drawElite(e,c,D,M,T,N,hot){const t=e.tm;
   ell(D,4,-70,15,14);for(const s of[-1,1]){g.fillStyle=D;g.beginPath();g.moveTo(4+s*4,-78);g.lineTo(4+s*17,-103);g.lineTo(4+s*16,-72);g.fill();g.fillStyle=c;g.beginPath();g.moveTo(4+s*8,-80);g.lineTo(4+s*15,-96);g.lineTo(4+s*14,-76);g.fill()}ell(N,8,-67,10,8);ell(c,4,-70,3,4);ell(c,13,-70,3,4);line('#fff',2,6,-62,7,-58);line('#fff',2,11,-62,10,-58);
   for(const s of[0,1]){const a=(e.pr>0?-1.2+e.pr*9:o?-1.6:-.35)+s*.9,X=6+Math.cos(a)*24,Y=-44+Math.sin(a)*22;line(D,6,4,-48,X,Y);g.save();g.translate(X,Y);g.rotate(a);for(let i=-3;i<4;i++){g.save();g.rotate(i*.2);g.fillStyle=i%2?c:N;g.beginPath();g.moveTo(0,0);g.lineTo(33,-4);g.lineTo(33,4);g.fill();g.restore()}ell('#e3a83e',0,0,4);g.restore()}}}
 function drawMark(e){const y=e.y-e.h-34+Math.sin(G.t*4)*3;light(e.x,y,44,'#ff3c50',.8);ell('#3a0812',e.x,y,12);g.fillStyle='#ff5a66';g.beginPath();g.arc(e.x,y,9.5,.6,5.2);g.quadraticCurveTo(e.x-2,y,e.x+Math.cos(.6)*9.5,y+Math.sin(.6)*9.5);g.fill();g.fillStyle='#080a1cc0';g.fillRect(e.x-27,y+16,54,7);g.fillStyle='#ff5a66';g.fillRect(e.x-25,y+18,50*clamp(e.hp/e.max,0,1),3)}
+function drawEvent(e){const left=e.d+e.lead-e.t;
+ if(e.k===1)[e.a,e.b].forEach((q,i)=>{const z=clamp(Math.min(e.t*3,left*3),0,1),c=i?'#8ff0ff':'#c98aff';light(q.x,q.y-56,150,c,.75*z);g.save();g.translate(q.x,q.y-56);g.scale(z*.68,z);for(let k=0;k<4;k++){g.strokeStyle=k%2?'#ffffff':c;g.lineWidth=5-k;g.globalAlpha=.9;g.beginPath();for(let a=0;a<8;a+=.25){const R=62-a*7;g.lineTo(Math.cos(a+G.t*5+k*1.57)*R,Math.sin(a+G.t*5+k*1.57)*R)}g.stroke()}g.strokeStyle=c;g.lineWidth=7;g.beginPath();g.arc(0,0,64,0,TAU);g.stroke();g.restore();g.globalAlpha=1})
+ if(e.k===4){const u=clamp((e.t-e.lead)*9,0,1)*clamp(left*5,0,1),w=e.x1-e.x0;if(e.t<e.lead){g.globalAlpha=.55+.4*Math.sin(e.t*34);g.fillStyle='#ff5a4a';g.fillRect(e.x0,e.y-5,w,8);g.globalAlpha=1;for(let x=e.x0;x<e.x1;x+=34)light(x,e.y-4,38,'#ff5a4a',.6)}
+  else for(let i=0,n=Math.floor(w/17);i<=n;i++){const x=e.x0+i*w/n,h=(38+(i*37%17))*u,t=((i*29)%9-4)*1.4;g.fillStyle='#2a0c1c';g.beginPath();g.moveTo(x-11,e.y+5);g.quadraticCurveTo(x-3,e.y-h*.5,x+t,e.y-h);g.quadraticCurveTo(x+5,e.y-h*.5,x+11,e.y+5);g.fill();g.strokeStyle='#ff7a6a';g.lineWidth=2;g.beginPath();g.moveTo(x-4,e.y);g.quadraticCurveTo(x,e.y-h*.5,x+t,e.y-h);g.stroke();ell('#ffe0c8',x+t,e.y-h,2.4)}}}
 function drawFoe(e){if(e.mark)drawMark(e);if(e.fast)e.tr.forEach((q,i)=>light(q[0],q[1],30+i*3,'#ff3c50',.08+i*.03));const c=L.P.foe,x=e.x,y=e.y,t=e.tm,hot=e.hurt>0;light(x,y-e.h/2,86,c,.26+(e.tel>0?.4:0));g.save();g.translate(x,y);g.scale(e.f,1);g.lineCap=g.lineJoin='round';
  const D=hot?'#ffffff':'#1b1226',M=hot?'#ffffff':'#4a2f45',T=hot?'#ffffff':'#8d6a62',N=hot?'#ffffff':'#f0dcb8';
  if(e.t==='root'){const w=Math.sin(t*6)*8*(e.tel>0?0:1);line(D,10,-6,-30,-11+w,-14,-8+w,-2);line(D,10,6,-30,11-w,-14,10-w,-2);for(const s of[-1,1])for(let i=0;i<3;i++)line(D,3,s*9+(s<0?w:-w),-3,s*9+(s<0?w:-w)+(i-1)*7,1);
@@ -633,17 +718,19 @@ function render(){const P=L.P,cy0=LH-H,rise=cy0-cam.y,sx=(Math.random()-.5)*G.sh
  for(const h of L.hang)if(vis(h.x)){const a=Math.sin(G.t*1.3+h.p)*.12;g.strokeStyle=P.leaf[1];g.lineWidth=2;const X=h.x+Math.sin(a)*h.l,Y=h.y+h.l;g.beginPath();g.moveTo(h.x,h.y);g.quadraticCurveTo(h.x,h.y+h.l*.6,X,Y);g.stroke();for(let i=1;i<5;i++)ell(P.leaf[2],lerp(h.x,X,i/5)+(i%2?4:-4),lerp(h.y,Y,i/5),5,2.6,i%2?.6:-.6);ell(P.fly,X,Y+4,4,5);light(X,Y+4,34,P.fly,.6+Math.sin(G.t*2+h.p)*.2)}
  for(const l of L.lans)if(vis(l.x,450))drawLantern(l);
  if(G.mode!=='title'&&!L.up.got)drawUpgrade(L.up);if(L.key?.on&&!L.key.got){const y=L.key.y-48+Math.sin(G.t*2)*8;light(L.key.x,y,150,'#ffe08a',.45);drawKey(L.key.x,y,1.5)}
- for(const h of G.hz)drawHazard(h);
- for(const e of G.foes)if(vis(e.x))drawFoe(e);if(G.boss)drawBoss(G.boss);
- if(G.mode!=='title')for(let k=p.sh.length-1;k>=0;k--)drawShadow(p.sh[k],k);
- drawHero();
+ const dark=gloom();if(G.ev&&G.ev.k!==4)drawEvent(G.ev);for(const h of G.hz)drawHazard(h);
+ if(dark<.4){for(const e of G.foes)if(vis(e.x))drawFoe(e);if(G.boss)drawBoss(G.boss)}
+ const team=()=>{
+  if(G.mode!=='title')for(let k=p.sh.length-1;k>=0;k--)drawShadow(p.sh[k],k);
+  drawHero()},shots=()=>{
  for(const s of G.sh){const a=Math.atan2(s.vy,s.vx);g.save();g.translate(s.x,s.y);g.rotate(a);g.globalCompositeOperation='lighter';const q=g.createLinearGradient(-90,0,14,0);q.addColorStop(0,'rgba(143,240,224,0)');q.addColorStop(1,s.big?'#ffe9b0':'#c8fff4');g.fillStyle=q;g.beginPath();g.moveTo(-90,0);g.lineTo(2,s.big?-8:-3.5);g.lineTo(18,0);g.lineTo(2,s.big?8:3.5);g.fill();g.restore();light(s.x,s.y,s.big?46:26,'#9ff3e4',.8)}
- for(const s of G.es){light(s.x,s.y,46,P.foe,.85);g.save();g.translate(s.x,s.y);if(s.k==='quill'){g.rotate(Math.atan2(s.vy,s.vx));g.fillStyle='#fff0d0';g.beginPath();g.moveTo(22,0);g.quadraticCurveTo(0,-10,-24,-3);g.lineTo(-24,3);g.quadraticCurveTo(0,10,22,0);g.fill();line('#c2503c',2,-24,0,16,0)}else{g.rotate(s.t*8);if(s.k==='seed'){for(let i=0;i<5;i++){g.rotate(TAU/5);ell('#2a1626',8,0,8,4)}ell(P.foe,0,0,7);ell('#fff',0,0,3)}else if(s.k==='blade'){for(let i=0;i<3;i++){g.rotate(TAU/3);g.fillStyle='#fff6e0';g.beginPath();g.moveTo(0,-4);g.quadraticCurveTo(16,-12,20,2);g.quadraticCurveTo(10,-2,0,4);g.fill()}ell(P.foe,0,0,5)}else if(s.k==='wave'){g.rotate(-s.t*8);const d=Math.sign(s.vx);g.scale(d,1);g.fillStyle='#ffe0a8';g.beginPath();g.moveTo(-34,20);g.quadraticCurveTo(2,14,4,-34);g.quadraticCurveTo(30,-12,24,20);g.fill()}else{ell(P.foe,0,0,11);ell('#ffffff',0,0,6)}}g.restore()}
+ for(const s of G.es){light(s.x,s.y,46,P.foe,.85);g.save();g.translate(s.x,s.y);if(s.k==='quill'){g.rotate(Math.atan2(s.vy,s.vx));g.fillStyle='#fff0d0';g.beginPath();g.moveTo(22,0);g.quadraticCurveTo(0,-10,-24,-3);g.lineTo(-24,3);g.quadraticCurveTo(0,10,22,0);g.fill();line('#c2503c',2,-24,0,16,0)}else{g.rotate(s.t*8);if(s.k==='seed'){for(let i=0;i<5;i++){g.rotate(TAU/5);ell('#2a1626',8,0,8,4)}ell(P.foe,0,0,7);ell('#fff',0,0,3)}else if(s.k==='blade'){for(let i=0;i<3;i++){g.rotate(TAU/3);g.fillStyle='#fff6e0';g.beginPath();g.moveTo(0,-4);g.quadraticCurveTo(16,-12,20,2);g.quadraticCurveTo(10,-2,0,4);g.fill()}ell(P.foe,0,0,5)}else if(s.k==='wave'){g.rotate(-s.t*8);const d=Math.sign(s.vx);g.scale(d,1);g.fillStyle='#ffe0a8';g.beginPath();g.moveTo(-34,20);g.quadraticCurveTo(2,14,4,-34);g.quadraticCurveTo(30,-12,24,20);g.fill()}else{ell(P.foe,0,0,11);ell('#ffffff',0,0,6)}}g.restore()}};team();shots();
  for(const i of G.it){const y=i.y+Math.sin(G.t*5+i.x)*4;if(i.l<2&&(G.t*10|0)%2)continue;if(i.k==='fly'){light(i.x,y,24,P.fly,1);ell('#fff',i.x,y,2.6)}else if(i.k==='hp'){light(i.x,y,54,'#ffb0c4',.8);moonIcon(i.x,y,13,1)}}
  for(const f of L.front)if(vis(f.x)&&f.y>cy-150&&f.y<cy+H+150)stamp(g,f.c,f.x,f.y,f.s,Math.sin(G.t*1.1+f.p)*.045,f.f);
  if(cy+H>GY-80)for(const q of L.grass)if(vis(q.x,60)){const d=q.x-p.x,b=Math.abs(d)<46&&p.y>GY-30?Math.sign(d)*.4:0;g.save();g.translate(q.x,GY+8);g.transform(1,0,-(Math.sin(G.t*1.5+q.p+q.x*.01)*.13+b),1,0,0);g.scale(q.s,q.s);g.drawImage(q.c,-45,-70,90,70);g.restore()}
+ if(G.ev?.k===4)drawEvent(G.ev); // thorns stand in front of the grass
  for(const r of G.rings){const u=1-r.l/r.m;g.globalCompositeOperation='lighter';g.globalAlpha=(1-u)*.8;g.strokeStyle=r.c;g.lineWidth=2+16*(1-u);g.beginPath();const R=r.r*(1-Math.pow(1-u,3));g.ellipse(r.x,r.y,R,R*(P.water&&r.y===GY?.16:1),0,0,TAU);g.stroke();g.globalAlpha=1;g.globalCompositeOperation='source-over'}
- for(const q of G.pt)if(vis(q.x)){const a=clamp(q.l/q.m*1.4,0,1);light(q.x,q.y,q.s*(q.moth?2:1),q.c,a*(q.moth?.7:.9));if(q.moth){g.globalAlpha=a;const w=Math.abs(Math.sin(G.t*16+q.p))*q.s*.8+1;ell('#fffaf0',q.x-w*.6,q.y,w*.6,q.s*.55,.5);ell('#fffaf0',q.x+w*.6,q.y,w*.6,q.s*.55,-.5);g.globalAlpha=1}}
+ const sparks=()=>{for(const q of G.pt)if(vis(q.x)){const a=clamp(q.l/q.m*1.4,0,1);light(q.x,q.y,q.s*(q.moth?2:1),q.c,a*(q.moth?.7:.9));if(q.moth){g.globalAlpha=a;const w=Math.abs(Math.sin(G.t*16+q.p))*q.s*.8+1;ell('#fffaf0',q.x-w*.6,q.y,w*.6,q.s*.55,.5);ell('#fffaf0',q.x+w*.6,q.y,w*.6,q.s*.55,-.5);g.globalAlpha=1}}};sparks();
  g.restore();
  if(P.water){const wy=GY-cy;if(wy<H){const n=Math.ceil((H-wy)/4);g.save();g.setTransform(1,0,0,1,0,0);for(let i=0;i<n;i++){const y=wy+i*4,s=(wy-i*7-7)*S,o=Math.sin(i*.8+G.t*3)*(1+i*.28)*S;if(s>0&&y*S<cv.height)g.drawImage(cv,0,s,cv.width,7*S,o,y*S,cv.width,4*S+1)}g.restore();const q=g.createLinearGradient(0,wy,0,H);q.addColorStop(0,hexA(P.rim,.32));q.addColorStop(.12,hexA(P.sky[1],.22));q.addColorStop(1,hexA(P.sky[0],.6));g.fillStyle=q;g.fillRect(0,wy,W,H-wy);g.fillStyle=hexA(P.rim,.6);for(let i=0;i<34;i++){const X=((i*173+G.t*(12+i%5*5)-cx)%(W+200)+W+200)%(W+200)-100;g.globalAlpha=.25+.25*Math.sin(G.t*2+i);g.fillRect(X,wy+4+(i*37%95),30+i%6*16,1.6)}g.globalAlpha=1}}
  else{g.globalAlpha=.7;for(let q=-((cx+G.t*22)%1024);q<W;q+=1024)g.drawImage(L.mist,q,GY-cy-70,1024,190);g.globalAlpha=1}
@@ -652,6 +739,9 @@ function render(){const P=L.P,cy0=LH-H,rise=cy0-cam.y,sx=(Math.random()-.5)*G.sh
  // near silhouettes
  g.globalAlpha=.94;for(const f of L.fg){const X=f.x-cx*1.45;if(X>-420&&X<W+420)stamp(g,f.c,X,f.top?-10+rise*.12-60:H+92+rise*.9,f.s,f.r+Math.sin(G.t*.8+f.x)*.03)}g.globalAlpha=1;
  if(!P.boss){const n=P.m?1.5:L.lans.filter(l=>l.lit).length;g.fillStyle=hexA(P.sky[0],.17*(1-n/3));g.fillRect(0,0,W,H)}
+ const wind=gust();if(wind){g.lineCap='round';for(let i=0;i<46;i++){const z=.5+(i*37%50)/50,X=((i*211+G.t*wind*1500*z)%(W+400)+W+400)%(W+400)-200,Y=(i*97)%H+Math.sin(G.t*3+i)*14,l=(90+i%5*40)*z;g.globalAlpha=Math.abs(wind)*(.16+z*.2);g.strokeStyle='#ffffff';g.lineWidth=1+z*1.6;g.beginPath();g.moveTo(X,Y);g.quadraticCurveTo(X-wind*l*.5,Y+9,X-wind*l,Y);g.stroke();if(i%3===0){g.globalAlpha=Math.abs(wind);g.save();g.translate(X,Y);g.rotate(G.t*9+i);g.fillStyle=P.leaf[3];leafShape(g,P.shape,8);g.restore()}}g.globalAlpha=1}
+ // darkness: foes are not drawn at all, then the hero and everything that flies or burns goes on top
+ if(dark){g.fillStyle=`rgba(3,4,12,${.9*dark})`;g.fillRect(0,0,W,H);g.save();g.translate(-cx,-cy);if(G.ev&&G.ev.k!==3)drawEvent(G.ev);for(const h of G.hz)drawHazard(h);sparks();team();shots();g.restore()}
  if(bloom){g.setTransform(1,0,0,1,0,0);x1.globalCompositeOperation='copy';x1.drawImage(cv,0,0,320,180);x1.globalCompositeOperation='multiply';x1.drawImage(b1,0,0);x1.drawImage(b1,0,0);x2.globalCompositeOperation='copy';x2.drawImage(b1,0,0,80,45);g.globalCompositeOperation='screen';g.globalAlpha=.38;g.drawImage(b1,0,0,cv.width,cv.height);g.globalAlpha=.5;g.drawImage(b2,0,0,cv.width,cv.height);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.setTransform(S,0,0,S,0,0)}
  const v=vig(P);g.drawImage(v,0,0,W,H);
  if(G.flash>0){g.globalAlpha=Math.min(.8,G.flash);g.fillStyle='#fffbe8';g.fillRect(0,0,W,H);g.globalAlpha=1}
@@ -662,37 +752,52 @@ function moonIcon(x,y,r,on){g.fillStyle=on?'#fff3cf':'#0b0f2688';g.beginPath();g
 const txt=(s,x,y,sz,c='#fffaf0',al='left',f='400 ',fam='Mitr')=>{g.font=f+sz+`px ${fam},"Leelawadee UI",Tahoma,sans-serif`;g.textAlign=al;g.lineWidth=sz*.2;g.lineJoin='round';g.strokeStyle='#080a1ccc';g.strokeText(s,x,y);g.fillStyle=c;g.fillText(s,x,y)};
 let Z=1;const fitHud=()=>{const w=Math.min(innerWidth,innerHeight*16/9);Z=mob?clamp(1000/w,1,innerWidth<innerHeight?1.9:1.5):1};addEventListener('resize',fitHud);fitHud();
 function hud(){const W=1280/Z,H=720/Z;bOf('b').classList.toggle('full',p.en>=1);g.save();g.scale(Z,Z);const RX=mob&&innerWidth>innerHeight?W-94:W-28;for(let i=0;i<6;i++){if(i<p.hp)light(38+i*32,38,26,'#fff0b8',.5);moonIcon(38+i*32,38,12,i<p.hp)}
- g.fillStyle='#080a1c99';g.beginPath();g.roundRect(26,60,190,12,6);g.fill();const f=p.en>=1;g.fillStyle=f?(G.t*6|0)%2?'#ffffff':'#9ff3e4':'#5fcfc4';g.beginPath();g.roundRect(28,62,Math.max(8,186*p.en),8,4);g.fill();if(f&&!mob)txt('พายุจันทร์พร้อม · U',226,72,16,'#9ff3e4');
- txt('Lv '+G.lv,28,102,20,'#9ff3e4','left','500 ');for(let i=0;i<5;i++){const x=88+i*24,on=i<G.lv;if(on)light(x,95,17,'#7ffbe6',.7);g.fillStyle=on?'#e9fffa':'#0b0f26aa';g.strokeStyle=on?'#2f7f86':'#9ff3e477';g.lineWidth=1.6;g.beginPath();g.ellipse(x,95,6.5,10,0,0,TAU);g.fill();g.stroke()}if(!mob)txt(LV[G.lv]||'เข็มไหมเบา',212,101,15,'#fffaf0cc');
- const m=L.P.m;if(!mob||m<3)txt(L.P.label,W/2,m===3?40:m===0?84:88,16,'#fffaf0cc','center');if(m===1){if(L.key.got)light(W/2,38,50,'#ffe08a',.9);g.globalAlpha=L.key.got?1:.45;drawKey(W/2,34,.8);g.globalAlpha=1}if(m===2)txt(`${Math.min(7,L.kills)} / 7`,W/2,56,36,L.kills>=7?'#ffe08a':'#fffaf0','center','500 ');
- txt(G.score.toLocaleString('en'),RX,46,28,'#fffaf0','right','500 ');txt('สถิติ '+Math.max(G.best,G.score).toLocaleString('en'),RX,70,15,'#fffaf0cc','right');
- if(G.combo>1)txt(`${G.combo} ต่อเนื่อง`,RX,108,24+Math.min(12,G.combo*2),'#ffd37a','right','500 ');
+ g.fillStyle='#080a1c99';g.beginPath();g.roundRect(26,60,190,12,6);g.fill();const f=p.en>=1;g.fillStyle=f?(G.t*6|0)%2?'#ffffff':'#9ff3e4':'#5fcfc4';g.beginPath();g.roundRect(28,62,Math.max(8,186*p.en),8,4);g.fill();if(f&&!mob)txt(tr('storm'),226,72,16,'#9ff3e4');
+ txt('Lv '+G.lv,28,102,20,'#9ff3e4','left','500 ');for(let i=0;i<5;i++){const x=88+i*24,on=i<G.lv;if(on)light(x,95,17,'#7ffbe6',.7);g.fillStyle=on?'#e9fffa':'#0b0f26aa';g.strokeStyle=on?'#2f7f86':'#9ff3e477';g.lineWidth=1.6;g.beginPath();g.ellipse(x,95,6.5,10,0,0,TAU);g.fill();g.stroke()}if(!mob)txt(tr('lv'+G.lv),212,101,15,'#fffaf0cc');
+ const m=L.P.m;if(!mob||m<3)txt(L.P.label,W/2,m===3?40:m===0?84:88,16,'#fffaf0cc','center');if(m===1){if(L.key.got)light(W/2,38,50,'#ffe08a',.9);g.globalAlpha=L.key.got?1:.45;drawKey(W/2,34,.8);g.globalAlpha=1}if(G.ev)txt(`${tr('e'+G.ev.k)} ${Math.ceil(G.ev.d+G.ev.lead-G.ev.t)}`,W/2,mob&&m===3?98:112,18,'#ffd37a','center','500 ');if(G.test)txt('DEBUG'+(G.god?' ∞':''),28,H-16,15,'#ff9a8a');if(m===2)txt(`${Math.min(7,L.kills)} / 7`,W/2,56,36,L.kills>=7?'#ffe08a':'#fffaf0','center','500 ');
+ txt(G.score.toLocaleString('en'),RX,46,28,'#fffaf0','right','500 ');txt(tr('best',Math.max(G.best,G.score).toLocaleString('en')),RX,70,15,'#fffaf0cc','right');
+ if(G.combo>1)txt(tr('combo',G.combo),RX,108,24+Math.min(12,G.combo*2),'#ffd37a','right','500 ');
  L.lans.forEach((l,i)=>{const x=W/2+(i-(L.lans.length-1)/2)*44;if(l.lit)light(x,38,34,'#ffe08a',.9);g.fillStyle=l.lit?'#ffe9a8':'#1a1a38cc';g.strokeStyle='#fff3cfaa';g.lineWidth=1.8;g.beginPath();g.ellipse(x,38,11,14,0,0,TAU);g.fill();g.stroke();g.fillStyle='#2a1a2c';g.fillRect(x-6,22,12,4);g.fillRect(x-6,50,12,4)});
  const pt=(t,col,z)=>{const tx=(t.x-cam.x)/Z,ty=(t.y-90-cam.y)/Z;if(tx<30||tx>W-30||ty<30||ty>H-20){const a=Math.atan2(ty-H/2,tx-W/2),k=Math.min((W/2-62)/Math.abs(Math.cos(a)||.001),(H/2-(a<0?138:100))/Math.abs(Math.sin(a)||.001)),X=W/2+Math.cos(a)*k,Y=H/2+Math.sin(a)*k;light(X,Y,46,'#ffe08a',.6);g.save();g.translate(X,Y);g.rotate(a);g.scale(z,z);g.fillStyle=col;g.strokeStyle='#080a1c';g.lineWidth=3;g.beginPath();g.moveTo(19,0);g.lineTo(-10,-13);g.lineTo(-4,0);g.lineTo(-10,13);g.closePath();g.stroke();g.fill();g.restore()}};
- const goal=m===0?L.lans.filter(l=>!l.lit).sort((a,b)=>Math.abs(a.x-p.x)-Math.abs(b.x-p.x))[0]||L.gate:m===1&&!L.key.got?(L.key.on?L.key:null):done()?L.gate:m===2?G.foes.filter(e=>e.mark).sort((a,b)=>Math.abs(a.x-p.x)-Math.abs(b.x-p.x))[0]||null:null;if(!L.up.got)pt(L.up,'#7ffbe6',.75);if(goal)pt(goal,goal.mark?'#ff6a6a':'#fff3cf',1);
- if(G.boss){const b=G.boss;const w=mob?(Z>1.5?190:250):600,y=mob?46:648;txt(BOSS[b.c].n,W/2,y,26,'#ffe0c0','center','700 ','Charm');g.fillStyle='#080a1cb0';g.beginPath();g.roundRect(W/2-w/2,y+14,w,16,8);g.fill();g.fillStyle='#ff7a5c';g.beginPath();g.roundRect(W/2-w/2+3,y+17,Math.max(6,(w-6)*Math.max(0,b.hp)/b.max),10,5);g.fill()}
- if(G.nt>0){g.globalAlpha=clamp(G.nt*2,0,1);txt(G.note,W/2,mob?150:178,mob?Math.min(34,W/21):34,'#fff3cf','center','700 ','Charm');g.globalAlpha=1}g.restore()}
+ const goal=m===0?L.lans.filter(l=>!l.lit).sort((a,b)=>Math.abs(a.x-p.x)-Math.abs(b.x-p.x))[0]||L.gate:m===1&&!L.key.got?(L.key.on?L.key:null):done()?L.gate:m===2?G.foes.filter(e=>e.mark).sort((a,b)=>Math.abs(a.x-p.x)-Math.abs(b.x-p.x))[0]||null:null;if(!L.up.got)pt(L.up,'#7ffbe6',.75);if(goal&&!(goal.mark&&gloom()>.4))pt(goal,goal.mark?'#ff6a6a':'#fff3cf',1);
+ if(G.boss){const b=G.boss;const w=mob?(Z>1.5?190:250):600,y=mob?46:648;txt(tr(`b${b.c}n`),W/2,y,26,'#ffe0c0','center','700 ','Charm');g.fillStyle='#080a1cb0';g.beginPath();g.roundRect(W/2-w/2,y+14,w,16,8);g.fill();g.fillStyle='#ff7a5c';g.beginPath();g.roundRect(W/2-w/2+3,y+17,Math.max(6,(w-6)*Math.max(0,b.hp)/b.max),10,5);g.fill()}
+ if(G.nt>0){g.globalAlpha=clamp(G.nt*2,0,1);g.font='700 34px Charm,sans-serif';txt(G.note,W/2,mob?150:178,Math.min(34,mob?W/21:34,34*(W-60)/g.measureText(G.note).width),'#fff3cf','center','700 ','Charm');g.globalAlpha=1}g.restore()}
 
 /* ---------- screens ---------- */
-const show=id=>{letGo();for(const n of['title','card','pause'])$(n).classList.toggle('on',n===id);T.classList.toggle('on',!id&&mob)};
+const show=id=>{letGo();for(const n of['title','card','pause','debug'])$(n).classList.toggle('on',n===id);T.classList.toggle('on',!id&&mob)};
 let after;
 function card(t,s,b,f){G.mode='card';$('ct').textContent=t;$('cp').textContent=s;$('cb').textContent=b;after=f;show('card');$('cb').focus()}
 $('cb').onclick=()=>{audio();after()};
-function enter(si){start(si);G.s0=G.score;G.prog=si;G.slv=G.lv;save();render();const P=L.P;card(P.title,P.label+' · '+P.text,'ออกเดินทาง',()=>{G.mode='play';show(null);cv.focus();for(const k in hitK)hitK[k]=0;say(P.title,2.4)})}
-function finish(){if(L.si<19){enter(L.si+1);return}G.prog=G.slv=0;save();const s=G.score;card('จันทร์เต็มดวง',`เสี้ยวจันทร์ทั้งห้ากลับคืนฟ้าแล้ว และทุกคืนที่จันทร์ขึ้น จะมีผีเสื้อสีขาวบินผ่านยอดไม้ โดยมีเงาสองตนบินตามไปด้วย คะแนนของคุณ ${s.toLocaleString('en')} สถิติสูงสุด ${G.best.toLocaleString('en')}`,'กลับหน้าแรก',title)}
-function title(){start(0);const b=L.plats.filter(q=>!q.bridge&&q.tree===3).slice(-2)[0];p=hero(b.x+b.w*.5,b.y);G.score=0;G.lv=0;G.mode='title';show('title');$('cont').hidden=!G.prog;$('cont').textContent=`เล่นต่อ: บท ${(G.prog>>2)+1} ภารกิจ ${(G.prog&3)+1}`}
+function enter(si){start(si);G.s0=G.score;if(!G.test){G.prog=si;G.slv=G.lv;save()}render();const P=L.P;card(P.title,P.label+' · '+P.text,tr('off'),()=>{G.mode='play';show(null);cv.focus();for(const k in hitK)hitK[k]=0;say(P.title,2.4)})}
+function finish(){if(L.si<19){enter(L.si+1);return}if(!G.test)G.prog=G.slv=0;save();const s=G.score;card(tr('endT'),tr('endP',s.toLocaleString('en'),G.best.toLocaleString('en')),tr('home'),title)}
+function title(){start(0);const b=L.plats.filter(q=>!q.bridge&&q.tree===3&&!q.lamp).slice(-2)[0];p=hero(b.x+b.w*.5,b.y);G.score=0;G.lv=0;G.test=0;G.mode='title';show('title');$('cont').hidden=!G.prog;words()}
 function pause(){if(G.mode==='play'){G.mode='pause';show('pause');$('res').focus()}else if(G.mode==='pause'){G.mode='play';show(null);cv.focus()}}
-$('res').onclick=pause;$('quit').onclick=()=>{save();title()};$('mute').onclick=()=>{muted=!muted;if(mas)mas.gain.value=muted?0:.55;$('mute').textContent=muted?'เปิดเสียง':'ปิดเสียง'};
+$('res').onclick=pause;
+/* flags: pressing one sets the language, and one secret order of presses opens debug mode */
+const FLAG={th:'<path fill="#a51931" d="M0 0h30v20H0z"/><path fill="#f4f5f8" d="M0 3.3h30v13.4H0z"/><path fill="#2d2a4a" d="M0 6.7h30v6.6H0z"/>',en:'<path fill="#012169" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="4" d="M0 0l30 20M30 0L0 20"/><path stroke="#c8102e" stroke-width="1.6" d="M0 0l30 20M30 0L0 20"/><path stroke="#fff" stroke-width="6.6" d="M15 0v20M0 10h30"/><path stroke="#c8102e" stroke-width="4" d="M15 0v20M0 10h30"/>',de:'<path d="M0 0h30v6.7H0z"/><path fill="#d00" d="M0 6.7h30v6.6H0z"/><path fill="#ffce00" d="M0 13.3h30V20H0z"/>',nl:'<path fill="#ae1c28" d="M0 0h30v6.7H0z"/><path fill="#fff" d="M0 6.7h30v6.6H0z"/><path fill="#21468b" d="M0 13.3h30V20H0z"/>'};
+const CODE='de nl th nl de nl th nl';let ready=0,seq=[];
+function words(){document.documentElement.lang=LANG[lg];document.title=tr('name');for(const e of document.querySelectorAll('[data-i]'))e.textContent=tr(e.dataset.i);for(const b of T.querySelectorAll('[data-k]'))b.textContent=tr('b'+b.dataset.k);cv.setAttribute('aria-label',tr('screen'));
+ $('go').textContent=tr(ready?'start':'load');$('mute').textContent=tr(muted?'unmute':'mute');$('cont').textContent=tr('cont',(G.prog>>2)+1,(G.prog&3)+1);for(const b of $('lang').children)b.setAttribute('aria-pressed',b.dataset.l===LANG[lg]);debugWords()}
+LANG.forEach((l,i)=>{const b=document.createElement('button');b.type='button';b.dataset.l=l;b.setAttribute('aria-label',['ไทย','English','Deutsch','Nederlands'][i]);b.innerHTML=`<svg viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true">${FLAG[l]}</svg>`;
+ b.onclick=()=>{lg=i;try{localStorage.setItem('phrai.lang',l)}catch{}seq=[...seq,l].slice(-8);words();if(seq.join(' ')===CODE){seq=[];G.dbg=1;$('dbgT').hidden=$('dbgP').hidden=false;openDebug()}};$('lang').append(b)});
+const mkB=(box,f)=>{const b=document.createElement('button');b.type='button';b.className='q';b.onclick=f;$(box).append(b);return b};
+const dSt=[...Array(20)].map((_,n)=>mkB('dStage',()=>{audio();G.test=1;G.score=0;G.lv=G.dlv;p.en=0;enter(n)})),dLv=[0,1,2,3,4,5].map(n=>mkB('dLv',()=>{G.dlv=n;if(G.mode==='pause'){G.lv=n;p.sh.length=0;G.test=1}debugWords()})),dEv=[1,2,3,4].map(k=>mkB('dEv',()=>inPlay(()=>callEvent(k))));G.dlv=0;
+const inPlay=f=>{if(G.mode!=='pause')return;G.test=1;G.mode='play';show(null);cv.focus();f()};
+function debugWords(){dSt.forEach((b,n)=>b.textContent=`${(n>>2)+1}-${(n&3)+1} ${(n&3)===3?tr('boss'):tr('s'+(n&3))}`);dLv.forEach((b,n)=>{b.textContent=n;b.setAttribute('aria-pressed',n===G.dlv)});dEv.forEach((b,i)=>b.textContent=tr('e'+(i+1)));$('dGod').setAttribute('aria-pressed',!!G.god);const off=G.mode!=='pause';for(const b of[...dEv,$('dStorm'),$('dDone'),$('dKill')]){b.disabled=off;b.style.opacity=off?.45:1}}
+function openDebug(){if(G.mode==='pause')G.dlv=G.lv;debugWords();show('debug');$('debug').scrollTop=0}
+$('dbgT').onclick=$('dbgP').onclick=openDebug;$('dBack').onclick=()=>show(G.mode);$('dGod').onclick=()=>{G.god=!G.god;if(G.mode==='pause')G.test=1;debugWords()};
+$('dStorm').onclick=()=>inPlay(()=>{p.en=1});$('dKill').onclick=()=>inPlay(()=>{for(const e of G.foes)boom(e.x,e.y-e.h/2,L.P.foe,8);G.foes=[];G.es=[];G.hz=[]});$('dDone').onclick=()=>inPlay(()=>{if(G.boss)bossDie();else G.win=.01});$('quit').onclick=()=>{save();title()};$('mute').onclick=()=>{muted=!muted;if(mas)mas.gain.value=muted?0:.55;$('mute').textContent=tr(muted?'unmute':'mute')};
 const big=async()=>{if(!mob||self!==top)return;try{await document.documentElement.requestFullscreen({navigationUI:'hide'});await screen.orientation.lock('landscape')}catch{}};
 if(!document.documentElement.requestFullscreen)$('full').hidden=true;
-$('go').onclick=()=>{audio();big();G.score=0;G.lv=0;enter(0)};$('cont').onclick=()=>{audio();big();G.score=0;G.lv=G.slv;enter(G.prog)};
-$('full').onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch{$('full').textContent='เบราว์เซอร์ไม่อนุญาตเต็มจอ'}};
+$('go').onclick=()=>{audio();big();G.test=0;G.score=0;G.lv=0;enter(0)};$('cont').onclick=()=>{audio();big();G.test=0;G.score=0;G.lv=G.slv;enter(G.prog)};
+$('full').onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch{$('full').textContent=tr('noFull')}};
 
 let last=0,acc=0,fr=0;
 function loop(n){const dt=Math.min(.033,(n-last)/1000||.016);acc+=n-last;last=n;if(++fr===120){const ms=acc/fr;fr=acc=0;if(G.mode==='play'&&ms>21){if(S>1)setRes(1);else if(bloom)bloom=0;else if(S>.75)setRes(.75)}}
  pad();if(G.mode!=='pause'&&G.mode!=='card')step(dt);render();music();if(!window.__hold)requestAnimationFrame(loop)}
-setTimeout(async()=>{try{await Promise.race([document.fonts.load('700 30px Charm','พราย'),new Promise(r=>setTimeout(r,2500))])}catch{}title();$('go').disabled=false;$('go').textContent='เริ่มเล่น';requestAnimationFrame(loop)},30);
-window.phrai={G,K,hitK,cam,step,render,start,enter,title,get GY(){return GY},spawnFoe,get p(){return p},get L(){return L},set mode(m){G.mode=m;show(m==='play'?null:m)}};
+words();
+setTimeout(async()=>{try{await Promise.race([document.fonts.load('700 30px Charm','พราย'),new Promise(r=>setTimeout(r,2500))])}catch{}title();$('go').disabled=false;ready=1;words();requestAnimationFrame(loop)},30);
+window.phrai={G,K,hitK,cam,step,render,start,enter,title,get GY(){return GY},spawnFoe,callEvent,get p(){return p},get L(){return L},set mode(m){G.mode=m;show(m==='play'?null:m)}};
 }
 </script>
 </body>
