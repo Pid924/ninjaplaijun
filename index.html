@@ -63,6 +63,7 @@ button:hover{background:#9ff3e4;color:#10122a}button:focus-visible{outline:3px s
 #debug{background:#060818f2;padding:max(16px,3cqh) max(18px,5cqw);overflow-y:auto}
 #debug h2{font-size:clamp(28px,6cqh,48px)}#debug h3{font:500 1em Mitr,sans-serif;color:#9ff3e4;margin:.7em 0 .2em}#debug p{margin:.2em 0}
 #debug button{font-size:15px;min-height:40px;padding:.3em 1em;margin:0}#dStage{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#debug .row{display:flex;flex-wrap:wrap;gap:6px}
+#debug #lang{display:flex}#debug #lang button{padding:8px 4px;min-height:44px;background:none}
 #debug #dStage button{padding:.3em .4em}#debug [aria-pressed=true]{background:#9ff3e4;color:#10122a}#debug #dBack{margin:1em 0}
 #full{position:absolute;right:calc(1.5cqw + env(safe-area-inset-right));bottom:calc(2.5cqh + env(safe-area-inset-bottom));display:none}
 #title.on~#full,#pause.on~#full{display:block}#full[hidden]{display:none!important}
@@ -151,12 +152,12 @@ w1:['ระวังคางคกเตา พ่นไฟได้ใกล�
 w2:['ระวังขุนด้วงดาบ มันฟันเข็มไหมทิ้งหมด ต้องเข้าไปฟันระยะประชิด','Beware the beetle swordsman: it cuts every needle down, so fight it up close.','Vorsicht, Käferritter: Er zerschlägt jede Nadel, also kämpf aus der Nähe.','Pas op voor de keverridder: hij slaat elke naald weg, dus vecht van dichtbij.'],
 w3:['ระวังกระรอกลูกสน อย่าอยู่ใกล้ลูกสนที่กะพริบ มันจะระเบิด','Beware the pinecone squirrel: keep away from blinking cones, they explode.','Vorsicht, Zapfenhörnchen: Bleib weg von blinkenden Zapfen, sie explodieren.','Pas op voor de dennenappeleekhoorn: blijf weg van knipperende appels, ze ontploffen.'],
 w4:['ระวังค้างคาวพัดคู่ ยิงสามแฉกและปัดเข็มไหมได้','Beware the fan bat: it throws three blades at once and swats needles away.','Vorsicht, Fächerfledermaus: Sie wirft drei Klingen zugleich und schlägt Nadeln weg.','Pas op voor de waaiervleermuis: hij werpt drie messen tegelijk en slaat naalden weg.'],
-h1:['บทนี้จะมีประตูวาร์ปโผล่มาเป็นระยะ','Warp portals open here from time to time.','Hier öffnen sich ab und zu Warp-Portale.','Hier gaan af en toe warpportalen open.'],
+h1:['บทนี้จะมีประตูวาร์ปโผล่มาครั้งละ 2 จุด สีเดียวกันเชื่อมถึงกัน','Warps open here two at a time. Each leads to its twin of the same colour.','Hier öffnen sich immer zwei Warps zugleich. Jeder führt zum Gegenstück gleicher Farbe.','Hier gaan telkens twee warps tegelijk open. Elke warp leidt naar zijn tweeling in dezelfde kleur.'],
 h2:['บทนี้จะมีลมแรงพัดซ้ายบ้างขวาบ้าง','Strong gusts blow left or right here.','Hier wehen starke Böen nach links oder rechts.','Hier waaien harde windvlagen naar links of rechts.'],
 h3:['บทนี้จะมืดลงเป็นระยะจนมองไม่เห็นศัตรู','Darkness falls here from time to time and hides the foes.','Hier wird es ab und zu dunkel, und die Gegner sind unsichtbar.','Hier wordt het af en toe donker en zie je de vijanden niet.'],
 h4:['บทนี้จะมีหนามผุดตรงจุดที่คุณยืน เห็นพื้นเรืองแสงแล้วรีบออก','Thorns burst out where you stand. Move when the ground glows.','Dornen brechen dort hervor, wo du stehst. Lauf, wenn der Boden glüht.','Doorns schieten op waar je staat. Ga weg als de grond gloeit.'],
 e1:['ประตูวาร์ป','Warp','Warp','Warp'],e2:['ลมแรง','Wind','Wind','Wind'],e3:['มืดสนิท','Darkness','Dunkelheit','Duisternis'],e4:['หนาม','Thorns','Dornen','Doorns'],
-n1:['ประตูวาร์ปเปิดแล้ว!','A warp has opened!','Ein Warp ist offen!','Er is een warp open!'],n2l:['ลมแรงพัดไปทางซ้าย!','Wind to the left!','Wind nach links!','Wind naar links!'],n2r:['ลมแรงพัดไปทางขวา!','Wind to the right!','Wind nach rechts!','Wind naar rechts!'],n3:['ความมืดกำลังมา!','Darkness falls!','Es wird dunkel!','Het wordt donker!'],n4:['ระวังหนามใต้เท้า!','Thorns below you!','Dornen unter dir!','Doorns onder je!'],
+n1:['ประตูวาร์ปเปิด 2 จุดแล้ว!','Two warps have opened!','Zwei Warps sind offen!','Er zijn twee warps open!'],n2l:['ลมแรงพัดไปทางซ้าย!','Wind to the left!','Wind nach links!','Wind naar links!'],n2r:['ลมแรงพัดไปทางขวา!','Wind to the right!','Wind nach rechts!','Wind naar rechts!'],n3:['ความมืดกำลังมา!','Darkness falls!','Es wird dunkel!','Het wordt donker!'],n4:['ระวังหนามใต้เท้า!','Thorns below you!','Dornen unter dir!','Doorns onder je!'],
 b0n:['ราชินีเค้า','The Owl Queen','Die Eulenkönigin','De Uilenkoningin'],b1n:['พญาตะขาบโคม','The Lantern Centipede','Der Laternen-Hundertfüßer','De Lantaarnduizendpoot'],b2n:['นางพญาไหมดำ','The Black Silk Weaver','Die Schwarzseidenweberin','De Zwartezijdeweefster'],b3n:['แม่ทัพกวางศิลา','The Stone Stag General','Der Steinhirsch-General','De Stenen Hertgeneraal'],b4n:['จันทร์ดับ','Moon Eclipse','Mondfinsternis','Maansverduistering'],
 b0t:['ราชินีเค้ากลืนจันทร์เสี้ยวแรกไว้ ปัดขนนกของนางกลับไปด้วยดาบ','She swallowed the first slice of the moon. Knock her feathers back with your blade.','Sie hat das erste Stück des Mondes verschluckt. Schlag ihre Federn mit der Klinge zurück.','Zij slikte het eerste stuk van de maan in. Sla haar veren terug met je zwaard.'],
 b1t:['โคมที่หายไปจากหมู่บ้านไปอยู่บนหลังพญาตะขาบทั้งหมด ฟันได้ทุกปล้อง แต่ระวังตอนมันพุ่ง','It carries every lantern the village lost. You can hit any segment, but watch out when it charges.','Er trägt alle verlorenen Laternen des Dorfes. Jedes Glied ist verwundbar, aber pass auf, wenn er losschießt.','Hij draagt alle verdwenen lantaarns van het dorp. Elk segment is te raken, maar pas op als hij aanvalt.'],
@@ -308,7 +309,7 @@ const save=()=>{if(G.test)return;G.best=Math.max(G.best,G.score);try{localStorag
 const cam={x:0,y:0};let p;
 const hero=(x,y)=>({x,y,vx:0,vy:0,f:1,on:1,hp:6,inv:0,jumps:0,atk:0,ac:0,dir:1,tc:0,dash:0,dc:0,run:0,gl:0,en:0,pow:0,sq:0,coy:0,buf:0,drop:0,da:0,hit:new Set(),hist:[],sh:[],
  cl:[0,1].map(k=>[...Array(10)].map((_,i)=>({x:x-i*8,y:y-55,px:x-i*8,py:y-55})))});
-function start(si){if(L)for(const c of[...L.ch,...L.lay.map(l=>l.c),L.sky,L.rays,L.mist])c.width=c.height=0;L=build(si);const en=p?p.en:0;p=hero(L.P.boss||L.P.m===1?330:150,GY);p.en=en;Object.assign(G,{hz:[],tsp:1,ev:null,evt:rnd(15,25),foes:[],sh:[],es:[],pt:[],it:[],rings:[],spawn:2.5,boss:null,win:0,dead:0,combo:0,shake:0,slow:0,stop:0});
+function start(si){if(L)for(const c of[...L.ch,...L.lay.map(l=>l.c),L.sky,L.rays,L.mist])c.width=c.height=0;L=build(si);const en=p?p.en:0;p=hero(L.P.boss||L.P.m===1?330:150,GY);p.en=en;Object.assign(G,{hz:[],tsp:1,ev:null,evt:wait(),foes:[],sh:[],es:[],pt:[],it:[],rings:[],spawn:2.5,boss:null,win:0,dead:0,combo:0,shake:0,slow:0,stop:0});
  if(L.P.boss)G.boss=makeBoss(L.P.c);
  cam.x=clamp(p.x-500,0,L.WL-W);cam.y=LH-H}
 
@@ -520,11 +521,15 @@ function heroStep(dt){const mv=G.dead||G.win?0:(K.r?1:0)-(K.l?1:0);for(const k o
  const n=dt*60;p.cl.forEach((c,k)=>{const s=c[0];s.x=p.x-p.f*(7+k*2);s.y=p.y-60+k*6;for(let i=1;i<c.length;i++){const q=c[i],vx=(q.x-q.px)*.9,vy=(q.y-q.py)*.9;q.px=q.x;q.py=q.y;q.x+=vx*n+(-p.f*.55+Math.sin(G.t*4+i*.7+k*2)*.32)*n;q.y+=vy*n+(.34-k*.12+Math.cos(G.t*3+i*.6+k)*.22)*n}
   for(let j=0;j<3;j++)for(let i=1;i<c.length;i++){const a=c[i-1],b=c[i],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,q=(d-8.5)/d;if(i===1){b.x-=dx*q;b.y-=dy*q}else{a.x+=dx*q*.4;a.y+=dy*q*.4;b.x-=dx*q*.6;b.y-=dy*q*.6}if(b.y>GY-2)b.y=GY-2}})}
 
-/* Each chapter from the second on has one event. It strikes 15 to 25 seconds after the last one ended.
-   lead = warning time, d = how long it lasts. */
+/* Each chapter from the second on has one event. It strikes 15 to 25 seconds after the last one ended,
+   or 10 to 20 for the warps of chapter two. lead = warning time, d = how long it lasts. */
+const wait=()=>rnd(15,25)-(L.P.c===1?5:0);
 const EV=[null,{d:5,lead:0},{d:5,lead:.8},{d:10,lead:.8},{d:5,lead:.9}];
 function callEvent(k){const e=G.ev={k,t:0,...EV[k]};
- if(k===1){const s=L.plats.map(b=>({x:b.x+b.w/2,y:b.y}));for(let x=120;x<L.WL-100;x+=260)s.push({x,y:GY});const D=q=>Math.hypot(q.x-p.x,q.y-p.y),any=o=>o[Math.random()*o.length|0],near=s.filter(q=>D(q)>170&&D(q)<480),far=s.filter(q=>D(q)>(L.P.boss?620:1100));e.a=any(near.length?near:s);e.b=any(far.length?far:s.filter(q=>q!==e.a));e.cd=0;say(tr('n1'),1.8);sfx('bell')}
+ if(k===1){const s=L.plats.map(b=>({x:b.x+b.w/2,y:b.y}));for(let x=120;x<L.WL-100;x+=260)s.push({x,y:GY});const D=q=>Math.hypot(q.x-p.x,q.y-p.y),any=o=>o[Math.random()*o.length|0],far=s.filter(q=>D(q)>(L.P.boss?560:1100));e.w=[];
+  // two ways in near the hero, each with its own way out
+  const used=[],pick=o=>{const f=o.filter(q=>used.every(u=>Math.hypot(u.x-q.x,u.y-q.y)>170)),q=any(f.length?f:s.filter(q=>!used.includes(q)));used.push(q);return q};
+  for(let i=0;i<2;i++)e.w.push([pick(s.filter(q=>D(q)>150&&D(q)<560))]);for(const w of e.w)w.push(pick(far));e.cd=0;say(tr('n1'),1.8);sfx('bell')}
  else if(k===2){e.s=Math.random()<.5?-1:1;say(tr(e.s<0?'n2l':'n2r'),1.8);sfx('wind')}
  else if(k===3){say(tr('n3'),1.8);sfx('owl')}
  else{const b=L.plats.filter(b=>p.x>b.x-6&&p.x<b.x+b.w+6&&b.y>=p.y-4).sort((a,b)=>a.y-b.y)[0]||{x:0,w:L.WL,y:GY};e.x0=Math.max(b.x,p.x-105);e.x1=Math.min(b.x+b.w,p.x+105);e.y=b.y;say(tr('n4'),1.4);sfx('throw')}}
@@ -533,8 +538,8 @@ const gloom=()=>{const e=G.ev;return e?.k===3?clamp(Math.min(e.t/.8,(e.d+e.lead-
 function warpTo(q){const dx=q.x-p.x,dy=q.y-p.y;ring(p.x,p.y-45,150,'#c9a0ff',.4);p.x=q.x;p.y=q.y;p.vy=-260;p.on=0;p.inv=Math.max(p.inv,.8);p.hist.length=0;for(const c of p.cl)for(const n of c){n.x+=dx;n.px+=dx;n.y+=dy;n.py+=dy}for(const s of p.sh){s.x+=dx;s.y+=dy}
  cam.x=clamp(p.x-W/2,0,L.WL-W);cam.y=clamp(p.y-H*.6,0,LH-H);G.flash=.5;ring(p.x,p.y-45,220,'#c9a0ff',.5);sfx('dash')}
 function fate(dt){if(G.dead||G.win||G.boss?.st==='die'){G.ev=null;return}const e=G.ev;if(!e){if(L.P.c&&(G.evt-=dt)<=0)callEvent(L.P.c);return}
- e.t+=dt;if(e.t>=e.d+e.lead){G.ev=null;G.evt=rnd(15,25);return}const live=e.t>e.lead;
- if(e.k===1){e.cd-=dt;if(e.cd<=0)for(const[a,b]of[[e.a,e.b],[e.b,e.a]])if(Math.hypot(p.x-a.x,p.y-a.y)<54){e.cd=1.2;warpTo(b);break}}
+ e.t+=dt;if(e.t>=e.d+e.lead){G.ev=null;G.evt=wait();return}const live=e.t>e.lead;
+ if(e.k===1){e.cd-=dt;if(e.cd<=0)for(const[a,b]of e.w.flatMap(([a,b])=>[[a,b],[b,a]]))if(Math.hypot(p.x-a.x,p.y-a.y)<54){e.cd=1.2;warpTo(b);break}}
  else if(e.k===2&&p.dash<=0)p.x=clamp(p.x+gust()*(p.on?165:p.gl?430:285)*dt,24,L.WL-24);
  else if(e.k===4&&live){if(!e.up){e.up=1;shake(6);sfx('hit')}if(p.x>e.x0-8&&p.x<e.x1+8&&p.y>e.y-36&&p.y<=e.y+3)hurt(p.x+p.f,2)}}
 const done=()=>[L.lans.every(l=>l.lit),!!L.key?.got,L.kills>=7,false][L.P.m];
@@ -629,7 +634,7 @@ function drawElite(e,c,D,M,T,N,hot){const t=e.tm;
   for(const s of[0,1]){const a=(e.pr>0?-1.2+e.pr*9:o?-1.6:-.35)+s*.9,X=6+Math.cos(a)*24,Y=-44+Math.sin(a)*22;line(D,6,4,-48,X,Y);g.save();g.translate(X,Y);g.rotate(a);for(let i=-3;i<4;i++){g.save();g.rotate(i*.2);g.fillStyle=i%2?c:N;g.beginPath();g.moveTo(0,0);g.lineTo(33,-4);g.lineTo(33,4);g.fill();g.restore()}ell('#e3a83e',0,0,4);g.restore()}}}
 function drawMark(e){const y=e.y-e.h-34+Math.sin(G.t*4)*3;light(e.x,y,44,'#ff3c50',.8);ell('#3a0812',e.x,y,12);g.fillStyle='#ff5a66';g.beginPath();g.arc(e.x,y,9.5,.6,5.2);g.quadraticCurveTo(e.x-2,y,e.x+Math.cos(.6)*9.5,y+Math.sin(.6)*9.5);g.fill();g.fillStyle='#080a1cc0';g.fillRect(e.x-27,y+16,54,7);g.fillStyle='#ff5a66';g.fillRect(e.x-25,y+18,50*clamp(e.hp/e.max,0,1),3)}
 function drawEvent(e){const left=e.d+e.lead-e.t;
- if(e.k===1)[e.a,e.b].forEach((q,i)=>{const z=clamp(Math.min(e.t*3,left*3),0,1),c=i?'#8ff0ff':'#c98aff';light(q.x,q.y-56,150,c,.75*z);g.save();g.translate(q.x,q.y-56);g.scale(z*.68,z);for(let k=0;k<4;k++){g.strokeStyle=k%2?'#ffffff':c;g.lineWidth=5-k;g.globalAlpha=.9;g.beginPath();for(let a=0;a<8;a+=.25){const R=62-a*7;g.lineTo(Math.cos(a+G.t*5+k*1.57)*R,Math.sin(a+G.t*5+k*1.57)*R)}g.stroke()}g.strokeStyle=c;g.lineWidth=7;g.beginPath();g.arc(0,0,64,0,TAU);g.stroke();g.restore();g.globalAlpha=1})
+ if(e.k===1)e.w.forEach((w,i)=>w.forEach(q=>{const z=clamp(Math.min(e.t*3,left*3),0,1),c=i?'#ffc45a':'#c98aff';light(q.x,q.y-56,150,c,.75*z);g.save();g.translate(q.x,q.y-56);g.scale(z*.68,z);for(let k=0;k<4;k++){g.strokeStyle=k%2?'#ffffff':c;g.lineWidth=5-k;g.globalAlpha=.9;g.beginPath();for(let a=0;a<8;a+=.25){const R=62-a*7;g.lineTo(Math.cos(a+G.t*5+k*1.57)*R,Math.sin(a+G.t*5+k*1.57)*R)}g.stroke()}g.strokeStyle=c;g.lineWidth=7;g.beginPath();g.arc(0,0,64,0,TAU);g.stroke();g.restore();g.globalAlpha=1}))
  if(e.k===4){const u=clamp((e.t-e.lead)*9,0,1)*clamp(left*5,0,1),w=e.x1-e.x0;if(e.t<e.lead){g.globalAlpha=.55+.4*Math.sin(e.t*34);g.fillStyle='#ff5a4a';g.fillRect(e.x0,e.y-5,w,8);g.globalAlpha=1;for(let x=e.x0;x<e.x1;x+=34)light(x,e.y-4,38,'#ff5a4a',.6)}
   else for(let i=0,n=Math.floor(w/17);i<=n;i++){const x=e.x0+i*w/n,h=(38+(i*37%17))*u,t=((i*29)%9-4)*1.4;g.fillStyle='#2a0c1c';g.beginPath();g.moveTo(x-11,e.y+5);g.quadraticCurveTo(x-3,e.y-h*.5,x+t,e.y-h);g.quadraticCurveTo(x+5,e.y-h*.5,x+11,e.y+5);g.fill();g.strokeStyle='#ff7a6a';g.lineWidth=2;g.beginPath();g.moveTo(x-4,e.y);g.quadraticCurveTo(x,e.y-h*.5,x+t,e.y-h);g.stroke();ell('#ffe0c8',x+t,e.y-h,2.4)}}}
 function drawFoe(e){if(e.mark)drawMark(e);if(e.fast)e.tr.forEach((q,i)=>light(q[0],q[1],30+i*3,'#ff3c50',.08+i*.03));const c=L.P.foe,x=e.x,y=e.y,t=e.tm,hot=e.hurt>0;light(x,y-e.h/2,86,c,.26+(e.tel>0?.4:0));g.save();g.translate(x,y);g.scale(e.f,1);g.lineCap=g.lineJoin='round';
@@ -764,7 +769,7 @@ function hud(){const W=1280/Z,H=720/Z;bOf('b').classList.toggle('full',p.en>=1);
  if(G.nt>0){g.globalAlpha=clamp(G.nt*2,0,1);g.font='700 34px Charm,sans-serif';txt(G.note,W/2,mob?150:178,Math.min(34,mob?W/21:34,34*(W-60)/g.measureText(G.note).width),'#fff3cf','center','700 ','Charm');g.globalAlpha=1}g.restore()}
 
 /* ---------- screens ---------- */
-const show=id=>{letGo();for(const n of['title','card','pause','debug'])$(n).classList.toggle('on',n===id);T.classList.toggle('on',!id&&mob)};
+const show=id=>{letGo();(id==='debug'?$('debug'):$('box')).append($('lang'));for(const n of['title','card','pause','debug'])$(n).classList.toggle('on',n===id);T.classList.toggle('on',!id&&mob)};
 let after;
 function card(t,s,b,f){G.mode='card';$('ct').textContent=t;$('cp').textContent=s;$('cb').textContent=b;after=f;show('card');$('cb').focus()}
 $('cb').onclick=()=>{audio();after()};
