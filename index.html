@@ -34,6 +34,8 @@ button:hover{background:#9ff3e4;color:#10122a}button:focus-visible{outline:3px s
 #touch button.dn{background:#9ff3e4;color:#10122a}
 #touch button.full{background:#1d8f8acc;box-shadow:inset 0 0 0 3px #b8fff0,0 0 22px #7ffbe6}
 #touch #pz{width:46px;height:46px;right:calc(12px + env(safe-area-inset-right));bottom:auto;top:calc(12px + env(safe-area-inset-top))}
+#touch #au{width:52px;height:52px;font-size:12px;line-height:1.25;white-space:pre-line}
+#touch #au[aria-pressed=true]{background:#1d8f8acc;box-shadow:inset 0 0 0 2px #b8fff0}
 #pz::before{content:"";position:absolute;left:16px;top:15px;width:4px;height:16px;background:#f6eedb;box-shadow:10px 0 #f6eedb}
 #stick{width:clamp(104px,34vmin,150px);aspect-ratio:1;border-radius:50%;background:#0e143066;box-shadow:inset 0 0 0 2px #f6eedb55;left:calc(22px + env(safe-area-inset-left));bottom:calc(20px + env(safe-area-inset-bottom));pointer-events:none}
 #knob{width:42%;height:42%;left:29%;top:29%;border-radius:50%;background:#f6eedbb0}
@@ -127,7 +129,7 @@ intro:['อสูรห้าตนแบ่งกันกลืนดวงจ
 load:['กำลังวาดป่า…','Painting the forest…','Der Wald wird gemalt …','Het bos wordt geschilderd…'],
 start:['เริ่มเล่น','Play','Spielen','Spelen'],
 cont:['เล่นต่อ: บท {0} ภารกิจ {1}','Continue: chapter {0}, mission {1}','Weiter: Kapitel {0}, Mission {1}','Verder: hoofdstuk {0}, missie {1}'],
-touch:['นิ้วซ้ายลากจอยเพื่อวิ่ง ดันขึ้นลงเพื่อเล็ง ดันลงตรงๆ เพื่อหย่อนตัวจากกิ่ง ปุ่มขวาแตะค้างได้ กดพุ่งแล้วฟันเพื่อฟันทะลวง กดโดดค้างเพื่อร่อน','Drag on the left to run and aim, or straight down to drop off a branch. Hold the buttons on the right to keep attacking. Dash, then slash to pierce. Hold jump to glide.','Links ziehen, um zu laufen und zu zielen, gerade nach unten, um vom Ast zu fallen. Tasten rechts gedrückt halten für Dauerangriff. Erst Dash, dann Hieb zum Durchstoßen. Sprung halten zum Gleiten.','Sleep links om te rennen en te richten, recht omlaag om van een tak te vallen. Houd de knoppen rechts ingedrukt om te blijven aanvallen. Eerst dash, dan slag om te doorboren. Houd springen vast om te zweven.'],
+touch:['นิ้วซ้ายลากจอยเพื่อวิ่ง ดันขึ้นลงเพื่อเล็ง ดันลงตรงๆ เพื่อหย่อนตัวจากกิ่ง ปุ่มขวาแตะค้างได้ กดพุ่งแล้วฟันเพื่อฟันทะลวง กดโดดค้างเพื่อร่อน ปุ่มออโต้ช่วยขว้างเข็มใส่ศัตรูให้เอง','Drag on the left to run and aim, or straight down to drop off a branch. Hold the buttons on the right to keep attacking. Dash, then slash to pierce. Hold jump to glide. The Auto button throws needles at foes for you.','Links ziehen, um zu laufen und zu zielen, gerade nach unten, um vom Ast zu fallen. Tasten rechts gedrückt halten für Dauerangriff. Erst Dash, dann Hieb zum Durchstoßen. Sprung halten zum Gleiten. Die Auto-Taste wirft Nadeln von selbst auf Gegner.','Sleep links om te rennen en te richten, recht omlaag om van een tak te vallen. Houd de knoppen rechts ingedrukt om te blijven aanvallen. Eerst dash, dan slag om te doorboren. Houd springen vast om te zweven. De Auto-knop werpt vanzelf naalden naar vijanden.'],
 turn:['หมุนจอเป็นแนวนอนจะเห็นภาพใหญ่กว่า','Turn your phone sideways for a bigger picture','Im Querformat ist das Bild größer','Draai je telefoon voor een groter beeld'],
 kRun:['วิ่ง','Run','Laufen','Rennen'],
 kJump:['กระโดด กดซ้ำเพื่อโดดสองชั้น กดค้างเพื่อร่อน','Jump, again in the air, hold to glide','Springen, in der Luft nochmal, halten zum Gleiten','Springen, nog eens in de lucht, vasthouden om te zweven'],
@@ -142,6 +144,7 @@ paused:['พักก่อน','Paused','Pause','Pauze'],resume:['เล่น�
 mute:['ปิดเสียง','Sound off','Ton aus','Geluid uit'],unmute:['เปิดเสียง','Sound on','Ton an','Geluid aan'],
 full:['เต็มจอ','Full screen','Vollbild','Volledig scherm'],noFull:['เบราว์เซอร์ไม่อนุญาตเต็มจอ','Full screen is blocked','Vollbild ist blockiert','Volledig scherm geblokkeerd'],
 screen:['หน้าจอเกม','Game screen','Spielfläche','Speelscherm'],
+au:['ออโต้','Auto','Auto','Auto'],on:['เปิด','On','An','Aan'],off_:['ปิด','Off','Aus','Uit'],auto:['ขว้างอัตโนมัติ','Auto throw','Automatisch werfen','Automatisch werpen'],
 bj:['โดด','Jump','Sprung','Spring'],ba:['ฟัน','Slash','Hieb','Slag'],bt:['ขว้าง','Throw','Wurf','Werp'],bs:['พุ่ง','Dash','Dash','Dash'],bb:['พายุ','Storm','Sturm','Storm'],
 s0:['ป่าหิ่งห้อย','Firefly Forest','Glühwürmchenwald','Vuurvliegjesbos'],s1:['บึงแดงยามสนธยา','Red Dusk Marsh','Roter Abendsumpf','Rood Schemermoeras'],s2:['ยอดไม้เหนือเมฆ','Treetops above the Clouds','Wipfel über den Wolken','Toppen boven de Wolken'],
 label:['บท {0} · ภารกิจ {1}','Chapter {0} · Mission {1}','Kapitel {0} · Mission {1}','Hoofdstuk {0} · Missie {1}'],
@@ -321,7 +324,7 @@ addEventListener('keydown',e=>{const k=MAP[e.code];if((e.code==='Escape'||e.code
 addEventListener('keyup',e=>{const k=MAP[e.code];if(k)up(k)});
 addEventListener('blur',()=>{for(const k in K)K[k]=0;if(G.mode==='play')pause()});
 /* touch: a stick that starts wherever the left thumb lands, and buttons the right thumb can slide between */
-const T=$('touch'),fing=new Map();T.innerHTML='<div id="stick"><div id="knob"></div></div><button id="pz" type="button" aria-label="Pause"></button>';
+const T=$('touch'),fing=new Map();T.innerHTML='<div id="stick"><div id="knob"></div></div><button id="pz" type="button" aria-label="Pause"></button><button id="au" type="button" style="--x:.2;--y:2.3"></button>';
 for(const[k,x,y]of[['j',0,0],['a',1.12,.12],['t',.12,1.12],['s',1.24,1.24],['b',2.24,.2]]){const b=document.createElement('button');b.type='button';b.dataset.k=k;b.tabIndex=-1;b.style.cssText=`--x:${x};--y:${y}`;T.append(b)}
 const stick=$('stick'),knob=$('knob'),bOf=k=>T.querySelector(`[data-k=${k}]`),setK=(k,on)=>on?K[k]||down(k):K[k]&&up(k);
 const press=(q,k)=>{if(q.k===k)return;const o=q.k;q.k=k;if(o&&![...fing.values()].some(z=>z.k===o)){up(o);bOf(o).classList.remove('dn')}if(k){down(k);bOf(k).classList.add('dn')}};
@@ -330,11 +333,15 @@ function steer(q,x,y){const R=stick.offsetWidth/2,dx=x-q.x,dy=y-q.y,d=Math.hypot
  const z=R*.24;setK('l',dx<-z);setK('r',dx>z);setK('u',dy<-z*1.4&&-dy>Math.abs(dx)*.6);setK('d',dy>z*2&&dy>Math.abs(dx)*1.1)}
 function idleStick(){stick.style.cssText='';knob.style.transform='';for(const k of['l','r','u','d'])setK(k,0)}
 const letGo=()=>{for(const q of fing.values())if(q.k){up(q.k);bOf(q.k).classList.remove('dn')}fing.clear();idleStick()};
-T.addEventListener('pointerdown',e=>{if(e.target.id==='pz')return;e.preventDefault();try{T.setPointerCapture(e.pointerId)}catch{}const k=under(e);
+T.addEventListener('pointerdown',e=>{if(e.target.id==='pz'||e.target.id==='au')return;e.preventDefault();try{T.setPointerCapture(e.pointerId)}catch{}const k=under(e);
  if(k){const q={};fing.set(e.pointerId,q);press(q,k)}else if(e.clientX<innerWidth*.5&&![...fing.values()].some(q=>q.st)){const q={st:1,x:e.clientX,y:e.clientY},R=stick.offsetWidth/2;fing.set(e.pointerId,q);stick.style.cssText=`left:${q.x-R}px;top:${q.y-R}px;bottom:auto`}else fing.set(e.pointerId,{})});
 T.addEventListener('pointermove',e=>{const q=fing.get(e.pointerId);if(!q)return;if(q.st)steer(q,e.clientX,e.clientY);else press(q,under(e))});
 for(const n of['pointerup','pointercancel'])T.addEventListener(n,e=>{const q=fing.get(e.pointerId);if(!q)return;press(q,undefined);fing.delete(e.pointerId);if(q.st)idleStick()});
 $('pz').onclick=()=>pause();
+/* auto throw, touch only: the setting is kept on the device */
+let auto=0;try{auto=+localStorage.getItem('phrai.auto')||0}catch{}
+const autoWords=()=>{const b=$('au');b.textContent=tr('au')+'\n'+tr(auto?'on':'off_');b.setAttribute('aria-label',tr('auto')+': '+tr(auto?'on':'off_'));b.setAttribute('aria-pressed',!!auto)};
+$('au').onclick=()=>{auto=auto?0:1;try{localStorage.setItem('phrai.auto',auto)}catch{}autoWords();say(tr('auto')+': '+tr(auto?'on':'off_'),1.2)};
 addEventListener('contextmenu',e=>{if(mob)e.preventDefault()});
 addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!mob){mob=true;document.documentElement.classList.add('mob');if(G.mode==='play')show(null)}},true);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(G.mode==='play')pause();A?.suspend()}else A?.resume()});
@@ -384,6 +391,8 @@ const targets=()=>G.boss&&G.boss.st!=='die'?[...G.foes,G.boss]:G.foes;
 /* ---------- foes ---------- */
 const FT={root:{hp:3,h:74,r:30,pt:100},kite:{hp:1,h:40,r:28,pt:120},mantis:{hp:2,h:70,r:28,pt:180},jar:{hp:4,h:70,r:32,pt:220},fire:{hp:5,h:64,r:34,pt:300},guard:{hp:6,h:86,r:30,pt:360},bomb:{hp:4,h:66,r:28,pt:340},fan:{hp:6,h:84,r:30,pt:420}};
 const cuts=e=>e.t==='guard'||e.t==='fan';
+// what auto throw aims at: the closest foe on screen, on either side, that cannot cut needles down
+const prey=()=>{let b=null,bd=760;for(const e of targets()){const y=e.y-e.h/2,d=Math.hypot(e.x-p.x,y-p.y+48);if(d<bd&&!cuts(e)&&e.st!=='in'&&e.x>cam.x&&e.x<cam.x+W&&y>cam.y&&y<cam.y+H){b=e;bd=d}}return b};
 function spawnFoe(t,x,y){const F=FT[t];const e={t,x,y,vx:0,vy:0,f:x>p.x?-1:1,hp:Math.round(F.hp*(1+L.P.c*.3)),br:0,sl:0,pr:0,h:F.h,r:F.r,cd:rnd(.6,1.6),tm:rnd(9),hurt:0,tel:0,on:0,a:0};G.foes.push(e);return e}
 function hunt(dt){G.tsp-=dt;const P=L.P,last=L.kills===6,on=G.foes.filter(e=>e.mark).length;if(L.kills>=7||G.tsp>0||on>=(last?1:Math.min(2,6-L.kills)))return;G.tsp=2.2;
  const o=last?['mantis',...P.c>0?['fire']:[],...P.c>1?['guard','guard']:[]]:P.mix.filter(t=>t!=='kite'),t=o[Math.random()*o.length|0],s=p.x>L.WL-700?-1:p.x<700?1:p.f,e=spawnFoe(t,clamp(p.x+s*rnd(560,700),40,L.WL-40),t==='jar'?p.y-160:GY);e.mark=1;e.hp*=3;e.max=e.hp;
@@ -485,7 +494,7 @@ function strike(x,y,f,wide,dmg,set){const R=wide?146:64,cx=x+f*(wide?44:52),cy=y
  for(const e of G.foes)if(!set.has(e)&&Math.hypot(e.x-cx,(e.y-e.h/2-cy)*.85)<e.r+R){set.add(e);damage(e,dmg,f);shake(4)}
  const b=G.boss;if(b&&b.st!=='die'&&!set.has(b)&&touch(b,cx,cy,R-8)){set.add(b);damage(b,dmg,f);shake(4)}
  for(const s of G.es)if(!s.dead&&s.k!=='wave'&&Math.hypot(s.x-cx,s.y-cy)<R+24){s.dead=1;const t=nearest(x,y-44,f),a=t?Math.atan2(t.y-t.h/2-s.y,t.x-s.x):(f>0?0:Math.PI);G.sh.push({x:s.x,y:s.y,vx:Math.cos(a)*1000,vy:Math.sin(a)*1000,l:1,d:3,big:1});boom(s.x,s.y,'#ffffff',6,220);sfx('parry');G.score+=25}}
-function needles(x,y,f,spread){let a=f>0?0:Math.PI;const dv=(K.d?1:0)-(K.u?1:0);if(dv)a+=dv*f*.7;else{const t=nearest(x,y-48,f);if(t)a=Math.atan2(t.y-t.h/2-(y-48),t.x-x)}for(const o of spread)G.sh.push({x:x+f*18,y:y-48,vx:Math.cos(a+o)*1150,vy:Math.sin(a+o)*1150,l:.75,d:.2})}
+function needles(x,y,f,spread,aim){let a=f>0?0:Math.PI;const dv=(K.d?1:0)-(K.u?1:0);if(aim)a=Math.atan2(aim.y-aim.h/2-(y-48),aim.x-x);else if(dv)a+=dv*f*.7;else{const t=nearest(x,y-48,f);if(t)a=Math.atan2(t.y-t.h/2-(y-48),t.x-x)}for(const o of spread)G.sh.push({x:x+f*18,y:y-48,vx:Math.cos(a+o)*1150,vy:Math.sin(a+o)*1150,l:.75,d:.2})}
 /* silk shadows: they walk the path the hero has already taken */
 function shadows(dt){const n=G.lv>=5?2:G.lv>=3?1:0,h=p.hist;let l=h[h.length-1];if(!l){for(let i=30;i>=0;i--)h.push({x:p.x-p.f*i*6,y:p.y,f:p.f,on:1});l=h[h.length-1]}
  const d=Math.hypot(p.x-l.x,p.y-l.y),m=d/6|0;for(let i=1;i<=m;i++)h.push({x:lerp(l.x,p.x,i/m),y:lerp(l.y,p.y,i/m),f:p.f,on:!!p.on});if(h.length>60)h.splice(0,h.length-60);
@@ -512,7 +521,8 @@ function heroStep(dt){const mv=G.dead||G.win?0:(K.r?1:0)-(K.l?1:0);for(const k o
  else if(hitK.a&&p.ac<=0){p.atk=.2;p.ac=.24;p.dir*=-1;p.hit.clear();p.sh.forEach((s,k)=>s.q=.05*(k+1));sfx('slash');if(mv)p.vx+=p.f*130}
  if(p.atk>0){p.atk-=dt;strike(p.x,p.y,p.f,G.lv>=2,G.lv>=2?3:2,p.hit)}
  // needles
- if(K.t&&p.tc<=0&&!G.dead&&!G.win){p.tc=.22;p.ta=.14;needles(p.x,p.y,p.f,G.lv>=1?[-.18,0,.18]:[0]);if(G.lv>=4)for(const s of p.sh)needles(s.x,s.y,p.f,[0]);sfx('throw')}
+ const aim=mob&&auto&&!K.t&&p.tc<=0?prey():null;
+ if((K.t||aim)&&p.tc<=0&&!G.dead&&!G.win){const f=aim?Math.sign(aim.x-p.x)||p.f:p.f;p.tc=.22;p.ta=.14;needles(p.x,p.y,f,G.lv>=1?[-.18,0,.18]:[0],aim);if(G.lv>=4)for(const s of p.sh)needles(s.x,s.y,f,[0],aim);sfx('throw')}
  shadows(dt);
  p.ta=(p.ta||0)-dt;
  if(hitK.b&&p.en>=1){p.en=0;p.inv=1.6;G.slow=.7;G.flash=.6;shake(20);sfx('burst');ring(p.x,p.y-45,760,'#d8fff4',.9);for(let i=0;i<46;i++){const a=i/46*TAU;part(p.x,p.y-45,Math.cos(a)*rnd(300,800),Math.sin(a)*rnd(300,800),rnd(.8,1.5),rnd(8,15),'#d8fff4',{moth:1,k:.96,p:rnd(9)})}G.es=[];G.hz=G.hz.filter(h=>h.k!=='bomb');for(const e of targets())if(Math.hypot(e.x-p.x,e.y-p.y)<900)damage(e,e===G.boss?30:e.mark?6:99,Math.sign(e.x-p.x))}
@@ -781,7 +791,7 @@ $('res').onclick=pause;
 /* flags: pressing one sets the language, and one secret order of presses opens debug mode */
 const FLAG={th:'<path fill="#a51931" d="M0 0h30v20H0z"/><path fill="#f4f5f8" d="M0 3.3h30v13.4H0z"/><path fill="#2d2a4a" d="M0 6.7h30v6.6H0z"/>',en:'<path fill="#012169" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="4" d="M0 0l30 20M30 0L0 20"/><path stroke="#c8102e" stroke-width="1.6" d="M0 0l30 20M30 0L0 20"/><path stroke="#fff" stroke-width="6.6" d="M15 0v20M0 10h30"/><path stroke="#c8102e" stroke-width="4" d="M15 0v20M0 10h30"/>',de:'<path d="M0 0h30v6.7H0z"/><path fill="#d00" d="M0 6.7h30v6.6H0z"/><path fill="#ffce00" d="M0 13.3h30V20H0z"/>',nl:'<path fill="#ae1c28" d="M0 0h30v6.7H0z"/><path fill="#fff" d="M0 6.7h30v6.6H0z"/><path fill="#21468b" d="M0 13.3h30V20H0z"/>'};
 const CODE='nl th de th nl th de th';let ready=0,seq=[];
-function words(){document.documentElement.lang=LANG[lg];document.title=tr('name');for(const e of document.querySelectorAll('[data-i]'))e.textContent=tr(e.dataset.i);for(const b of T.querySelectorAll('[data-k]'))b.textContent=tr('b'+b.dataset.k);cv.setAttribute('aria-label',tr('screen'));
+function words(){document.documentElement.lang=LANG[lg];document.title=tr('name');for(const e of document.querySelectorAll('[data-i]'))e.textContent=tr(e.dataset.i);for(const b of T.querySelectorAll('[data-k]'))b.textContent=tr('b'+b.dataset.k);cv.setAttribute('aria-label',tr('screen'));autoWords();
  $('go').textContent=tr(ready?'start':'load');$('mute').textContent=tr(muted?'unmute':'mute');$('cont').textContent=tr('cont',(G.prog>>2)+1,(G.prog&3)+1);for(const b of $('lang').children)b.setAttribute('aria-pressed',b.dataset.l===LANG[lg]);debugWords()}
 LANG.forEach((l,i)=>{const b=document.createElement('button');b.type='button';b.dataset.l=l;b.setAttribute('aria-label',['ไทย','English','Deutsch','Nederlands'][i]);b.innerHTML=`<svg viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true">${FLAG[l]}</svg>`;
  b.onclick=()=>{lg=i;try{localStorage.setItem('phrai.lang',l)}catch{}seq=[...seq,l].slice(-8);words();if(seq.join(' ')===CODE){seq=[];G.dbg=1;$('dbgT').hidden=$('dbgP').hidden=false;openDebug()}};$('lang').append(b)});
